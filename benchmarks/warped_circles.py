@@ -14,8 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("benchmarks/warped-circles.svg"))
     parser.add_argument("--preview", type=Path)
-    parser.add_argument("--slices", type=int, default=32, help="slice count at each level")
+    parser.add_argument("--outer-slices", nargs="+", type=int, default=[1, 4, 32])
+    parser.add_argument("--inner-slices", type=int, default=32)
+    parser.add_argument("--slices", type=int, help="show a single budget with this count at both levels")
     args = parser.parse_args()
+    outer_counts = [args.slices] if args.slices is not None else args.outer_slices
+    inner_count = args.slices if args.slices is not None else args.inner_slices
     rng = np.random.default_rng(26)
     size, points = 8, 48
     centers = np.array([[-3.1, -1.05], [-1.0, -0.9], [1.0, -1.1], [3.1, -1.05],
@@ -42,20 +46,30 @@ def main():
     source = np.stack(source)
     target = np.stack(target)[rng.permutation(size)]
     exact = exact_wow(source, target, return_point_assignment=True)
-    sliced = sparse_wow(source, target, outer_slices=args.slices, inner_slices=args.slices,
-                        seed=26, return_point_assignment=True)
-    plot_snapshots(source, target, (exact, sliced), (-4.3, 4.25), (-2.2, 2.85),
-                   args.output, args.preview, height=7.6,
-                   title="Linear interpolation under varying cloud deformation")
+    sliced_results = [
+        sparse_wow(source, target, outer_slices=count, inner_slices=inner_count,
+                   seed=26, return_point_assignment=True)
+        for count in outer_counts
+    ]
+    labels = ["Exact WoW", *[f"Sliced support\nL = {count}, K = {inner_count}" for count in outer_counts]]
+    plot_snapshots(source, target, (exact, *sliced_results), (-4.3, 4.25), (-2.2, 2.85),
+                   args.output, args.preview, height=4.8, column_labels=labels,
+                   title="Warped circles with different outer slice budgets")
 
-    same_outer = exact.assignment == sliced.assignment
-    same_points = np.sum((exact.point_assignment == sliced.point_assignment) & same_outer[:, None])
+    comparisons = []
+    for count, sliced in zip(outer_counts, sliced_results):
+        same_outer = exact.assignment == sliced.assignment
+        same_points = np.sum((exact.point_assignment == sliced.point_assignment) & same_outer[:, None])
+        comparisons.append({
+            "outer_slices": count,
+            "relative_error_percent": 100 * (sliced.squared_cost / exact.squared_cost - 1),
+            "same_outer_pairs": int(same_outer.sum()),
+            "same_point_pairs": int(same_points),
+            "outer_edges": sliced.outer_edges,
+        })
     summary = {
-        "measures": size, "points": points, "seed": 26, "slices_per_level": args.slices,
-        "exact_squared_cost": exact.squared_cost, "sliced_squared_cost": sliced.squared_cost,
-        "relative_error_percent": 100 * (sliced.squared_cost / exact.squared_cost - 1),
-        "same_outer_pairs": int(same_outer.sum()), "same_point_pairs": int(same_points),
-        "outer_edges": sliced.outer_edges, "ground_edges": sliced.ground_edges,
+        "measures": size, "points": points, "seed": 26, "inner_slices": inner_count,
+        "comparisons": comparisons,
     }
     args.output.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary))

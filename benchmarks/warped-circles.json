@@ -2,12 +2,28 @@
   "measures": 8,
   "points": 48,
   "seed": 26,
-  "slices_per_level": 32,
-  "exact_squared_cost": 0.8414864886395248,
-  "sliced_squared_cost": 0.8421684633050733,
-  "relative_error_percent": 0.08104404226989548,
-  "same_outer_pairs": 8,
-  "same_point_pairs": 294,
-  "outer_edges": 50,
-  "ground_edges": 38521
+  "inner_slices": 32,
+  "comparisons": [
+    {
+      "outer_slices": 1,
+      "relative_error_percent": 86.74802605082033,
+      "same_outer_pairs": 5,
+      "same_point_pairs": 179,
+      "outer_edges": 8
+    },
+    {
+      "outer_slices": 4,
+      "relative_error_percent": 0.08104404226989548,
+      "same_outer_pairs": 8,
+      "same_point_pairs": 294,
+      "outer_edges": 24
+    },
+    {
+      "outer_slices": 32,
+      "relative_error_percent": 0.08104404226989548,
+      "same_outer_pairs": 8,
+      "same_point_pairs": 294,
+      "outer_edges": 50
+    }
+  ]
 }

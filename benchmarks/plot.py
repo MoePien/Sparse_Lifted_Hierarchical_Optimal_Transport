@@ -9,8 +9,8 @@ import numpy as np
 from matplotlib.ticker import PercentFormatter, StrMethodFormatter
 
 COLORS = {"deformed": "#006F75", "gaussian": "#694AA4"}
-LABELS = {"deformed": "Deformed template", "gaussian": "Gaussian clouds",
-          "perturbed": "Perturbed template", "mixture": "Template mixture"}
+LABELS = {"deformed": "Deformed template", "perturbed": "Perturbed template",
+          "mixture": "Template mixture", "gaussian": "Gaussian clouds"}
 METHODS = (
     ("dsw_sw", "DSW + SW support", "#006F75"),
     ("random_outer_exact_inner", "Random outer support, exact inner", "#5A6D88"),
@@ -60,11 +60,12 @@ def main():
                                label=label, fmt="o", color=color, capsize=4, markersize=6,
                                linewidth=1.6, zorder=3)
         upper.axhline(1, color="#778498", linewidth=1, linestyle="--")
-        upper.set_xticks(range(len(sizes)), [f"{size} × {points}" for size, points in sizes])
-        upper.set_ylabel("Dense time / sparse time")
+        upper.set_xticks(range(len(sizes)), [
+            f"{size} clouds\n{points} points each" for size, points in sizes
+        ])
+        upper.set_ylabel("Speedup over exact WoW")
         upper.yaxis.set_major_formatter(StrMethodFormatter("{x:g}×"))
-        upper.set_xlabel("Measures × points per measure")
-        upper.set_title("Runtime at fixed slice counts", loc="left", fontsize=15,
+        upper.set_title("CPU runtime with 32 slices at each level", loc="left", fontsize=15,
                         fontweight="bold", color="#18283E", pad=19)
         upper.legend(loc="upper left", frameon=False, ncol=2, fontsize=9)
 
@@ -78,7 +79,7 @@ def main():
         lower.set_xticks(range(len(families)), [LABELS[family] for family in families])
         lower.set_ylabel("Error vs exact WoW²")
         lower.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-        lower.set_title("Cost of the feasible matchings at 64 × 128", loc="left", fontsize=15,
+        lower.set_title("Plan error for 64 clouds with 128 points each", loc="left", fontsize=15,
                         fontweight="bold", color="#18283E", pad=36)
         lower.legend(loc="lower left", bbox_to_anchor=(-0.01, 1.0), frameon=False, ncol=2, fontsize=8.5)
         for ax in (upper, lower):

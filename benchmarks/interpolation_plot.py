@@ -7,16 +7,21 @@ COLORS = ("#1F659A", "#53A3CA", "#009884", "#6F8435",
 
 
 def plot_snapshots(source, target, results, xlim, ylim, output, preview,
-                   *, height, title, references=()):
+                   *, height, title, references=(), column_labels=None):
+    if column_labels is None:
+        column_labels = [
+            f"{label}   ·   WoW² = {result.squared_cost:.3f}"
+            for label, result in zip(("Exact WoW", "DSW + SW support"), results)
+        ]
     with plt.rc_context({"svg.fonttype": "none", "svg.hashsalt": output.stem,
                          "font.family": "DejaVu Sans"}):
-        fig, axes = plt.subplots(3, 2, figsize=(10, height), sharex=True, sharey=True)
+        fig, axes = plt.subplots(3, len(results), figsize=(10, height), sharex=True,
+                                 sharey=True, squeeze=False)
         fig.subplots_adjust(left=0.135, right=0.985, top=0.88, bottom=0.045,
                             wspace=0.065, hspace=0.19)
         fig.patch.set_facecolor("white")
-        for column, label, result in zip(axes.T, ("Exact WoW", "DSW + SW support"), results):
-            column[0].set_title(f"{label}   ·   WoW² = {result.squared_cost:.3f}",
-                                fontsize=12, fontweight="bold", color="#18283E", pad=10)
+        for column, label, result in zip(axes.T, column_labels, results):
+            column[0].set_title(label, fontsize=12, fontweight="bold", color="#18283E", pad=10)
             matched = target[result.assignment[:, None], result.point_assignment]
             for ax, time in zip(column, (0, 0.5, 1)):
                 ax.set_facecolor("#F7F9FB")
