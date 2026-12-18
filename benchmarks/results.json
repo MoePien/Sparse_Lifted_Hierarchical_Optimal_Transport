@@ -1,0 +1,1023 @@
+{
+  "runtime": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+    "python": "3.11.9",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "blas_threads": 1
+  },
+  "parameters": {
+    "outer_slices": 32,
+    "inner_slices": 32,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "large_seeds": [
+      0
+    ],
+    "random_repeats": 3,
+    "cases": [
+      [
+        "deformed",
+        64,
+        64
+      ],
+      [
+        "deformed",
+        64,
+        128
+      ],
+      [
+        "perturbed",
+        64,
+        128
+      ],
+      [
+        "mixture",
+        64,
+        128
+      ],
+      [
+        "gaussian",
+        64,
+        64
+      ],
+      [
+        "gaussian",
+        64,
+        128
+      ],
+      [
+        "deformed",
+        128,
+        128
+      ],
+      [
+        "deformed",
+        64,
+        256
+      ],
+      [
+        "deformed",
+        256,
+        64
+      ],
+      [
+        "gaussian",
+        128,
+        128
+      ],
+      [
+        "gaussian",
+        64,
+        256
+      ],
+      [
+        "gaussian",
+        256,
+        64
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 64,
+      "seed": 0,
+      "exact_squared_cost": 0.10139980610594194,
+      "squared_costs": {
+        "dsw_sw": 0.10933069956437022,
+        "dsw_outer_exact_inner": 0.10139980610594194,
+        "random_outer_exact_inner": 0.7888654062257524,
+        "random_support_both": 1.0448897802768946,
+        "random_assignment_exact_inner": 2.2117801258601055
+      },
+      "relative_error_percent": {
+        "dsw_sw": 7.821408899088154,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 677.9752610192867,
+        "random_support_both": 930.4652645836421,
+        "random_assignment_exact_inner": 2081.2468985880014
+      },
+      "dense_seconds": 1.7027814000030048,
+      "sparse_seconds": 1.6693873000040185,
+      "speedup": 1.0200038061862013,
+      "outer_edges": 1234,
+      "ground_edges": 1726735,
+      "outer_fraction": 0.30126953125,
+      "ground_fraction": 0.10292142629623413,
+      "random_outer_exact_inner_trials": [
+        0.8240710060001271,
+        0.7352720156073127,
+        0.8072531970698175
+      ],
+      "random_support_both_trials": [
+        1.0791722705775684,
+        0.9897913334598148,
+        1.0657057367933005
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 64,
+      "seed": 1,
+      "exact_squared_cost": 0.09571984596292896,
+      "squared_costs": {
+        "dsw_sw": 0.10280991224148628,
+        "dsw_outer_exact_inner": 0.09571984596292896,
+        "random_outer_exact_inner": 0.7029008728270453,
+        "random_support_both": 1.043462297671444,
+        "random_assignment_exact_inner": 2.036104614077221
+      },
+      "relative_error_percent": {
+        "dsw_sw": 7.407101638361612,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 634.331387348105,
+        "random_support_both": 990.1211626223923,
+        "random_assignment_exact_inner": 2027.1499066826514
+      },
+      "dense_seconds": 1.7582833999913419,
+      "sparse_seconds": 1.8649077000009129,
+      "speedup": 0.9428259639822825,
+      "outer_edges": 1323,
+      "ground_edges": 1797257,
+      "outer_fraction": 0.322998046875,
+      "ground_fraction": 0.10712486505508423,
+      "random_outer_exact_inner_trials": [
+        0.7268446705140411,
+        0.6546351955267011,
+        0.7272227524403935
+      ],
+      "random_support_both_trials": [
+        1.074358592759068,
+        0.99136871640646,
+        1.0646595838488047
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 64,
+      "seed": 2,
+      "exact_squared_cost": 0.1025162041930826,
+      "squared_costs": {
+        "dsw_sw": 0.11212538406143296,
+        "dsw_outer_exact_inner": 0.1025162041930826,
+        "random_outer_exact_inner": 0.8031358797070026,
+        "random_support_both": 1.1361738915357484,
+        "random_assignment_exact_inner": 2.2484761788217607
+      },
+      "relative_error_percent": {
+        "dsw_sw": 9.373327801185551,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 683.4233485609245,
+        "random_support_both": 1008.2871244392142,
+        "random_assignment_exact_inner": 2093.2885601059734
+      },
+      "dense_seconds": 2.613899700008915,
+      "sparse_seconds": 2.436687699999311,
+      "speedup": 1.0727265952094123,
+      "outer_edges": 1251,
+      "ground_edges": 1654630,
+      "outer_fraction": 0.305419921875,
+      "ground_fraction": 0.09862363338470459,
+      "random_outer_exact_inner_trials": [
+        0.8981842533151636,
+        0.8467008589096661,
+        0.6645225268961784
+      ],
+      "random_support_both_trials": [
+        1.2198551327444316,
+        1.1592380819420147,
+        1.0294284599207986
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.08573948705352641,
+      "squared_costs": {
+        "dsw_sw": 0.1059051725319998,
+        "dsw_outer_exact_inner": 0.08573948705352641,
+        "random_outer_exact_inner": 0.7773535058556508,
+        "random_support_both": 1.1181346871327378,
+        "random_assignment_exact_inner": 2.265331507990617
+      },
+      "relative_error_percent": {
+        "dsw_sw": 23.519717893674976,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 806.6458554508914,
+        "random_support_both": 1204.1070404756401,
+        "random_assignment_exact_inner": 2542.109937719117
+      },
+      "dense_seconds": 10.78811599999608,
+      "sparse_seconds": 5.439204799986328,
+      "speedup": 1.9833994851643015,
+      "outer_edges": 1142,
+      "ground_edges": 3768635,
+      "outer_fraction": 0.27880859375,
+      "ground_fraction": 0.05615703761577606,
+      "random_outer_exact_inner_trials": [
+        0.7858925366829781,
+        0.7543256863877634,
+        0.7918422944962109
+      ],
+      "random_support_both_trials": [
+        1.1278198649615563,
+        1.0943759733659149,
+        1.1322082230707422
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 128,
+      "seed": 1,
+      "exact_squared_cost": 0.07644542770602421,
+      "squared_costs": {
+        "dsw_sw": 0.09062124203169175,
+        "dsw_outer_exact_inner": 0.07644542770602421,
+        "random_outer_exact_inner": 0.7799717294833792,
+        "random_support_both": 1.1018298681994771,
+        "random_assignment_exact_inner": 2.3456722113308373
+      },
+      "relative_error_percent": {
+        "dsw_sw": 18.543704641409747,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 920.2987319042944,
+        "random_support_both": 1341.3286723133194,
+        "random_assignment_exact_inner": 2968.4270880807553
+      },
+      "dense_seconds": 11.101984099994297,
+      "sparse_seconds": 5.8058717000094475,
+      "speedup": 1.9121993515592555,
+      "outer_edges": 1114,
+      "ground_edges": 3589848,
+      "outer_fraction": 0.27197265625,
+      "ground_fraction": 0.05349290370941162,
+      "random_outer_exact_inner_trials": [
+        0.7544848457539044,
+        0.774790845878011,
+        0.8106394968182224
+      ],
+      "random_support_both_trials": [
+        1.0863985444933175,
+        1.090154983169795,
+        1.1289360769353192
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 128,
+      "seed": 2,
+      "exact_squared_cost": 0.08629095361917596,
+      "squared_costs": {
+        "dsw_sw": 0.10549559385493217,
+        "dsw_outer_exact_inner": 0.08629095361917596,
+        "random_outer_exact_inner": 0.8470598936427988,
+        "random_support_both": 1.1870185775084556,
+        "random_assignment_exact_inner": 2.2056891732279063
+      },
+      "relative_error_percent": {
+        "dsw_sw": 22.255682004061732,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 881.6323242655199,
+        "random_support_both": 1275.6002543987079,
+        "random_assignment_exact_inner": 2456.1070781094577
+      },
+      "dense_seconds": 12.850073699999484,
+      "sparse_seconds": 6.685733899998013,
+      "speedup": 1.9220139317844078,
+      "outer_edges": 1064,
+      "ground_edges": 3375300,
+      "outer_fraction": 0.259765625,
+      "ground_fraction": 0.050295889377593994,
+      "random_outer_exact_inner_trials": [
+        0.8485764472956248,
+        0.8616053158654842,
+        0.8309979177672875
+      ],
+      "random_support_both_trials": [
+        1.1964690607479183,
+        1.198970235071176,
+        1.1656164367062727
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "perturbed",
+      "measures": 64,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.09095652492364248,
+      "squared_costs": {
+        "dsw_sw": 0.11339557878432857,
+        "dsw_outer_exact_inner": 0.09095652492364248,
+        "random_outer_exact_inner": 0.355339942705323,
+        "random_support_both": 0.7367414290265409,
+        "random_assignment_exact_inner": 1.5698491935428498
+      },
+      "relative_error_percent": {
+        "dsw_sw": 24.67008703281437,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 290.67009541495673,
+        "random_support_both": 709.9929385440258,
+        "random_assignment_exact_inner": 1625.9335653607368
+      },
+      "dense_seconds": 9.227310799993575,
+      "sparse_seconds": 5.287071800004924,
+      "speedup": 1.7452592189092233,
+      "outer_edges": 1190,
+      "ground_edges": 3866893,
+      "outer_fraction": 0.29052734375,
+      "ground_fraction": 0.057621195912361145,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.35796931003923316,
+        0.297522627133909,
+        0.4105278909428268
+      ],
+      "random_support_both_trials": [
+        0.738654257112899,
+        0.6773421958596162,
+        0.7942278341071076
+      ]
+    },
+    {
+      "family": "perturbed",
+      "measures": 64,
+      "points": 128,
+      "seed": 1,
+      "exact_squared_cost": 0.08047308295821125,
+      "squared_costs": {
+        "dsw_sw": 0.09764269294228889,
+        "dsw_outer_exact_inner": 0.08047308295821125,
+        "random_outer_exact_inner": 0.4167398994566933,
+        "random_support_both": 0.7523883218654231,
+        "random_assignment_exact_inner": 1.4367157180937455
+      },
+      "relative_error_percent": {
+        "dsw_sw": 21.33584218836704,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 417.8624754231196,
+        "random_support_both": 834.956502481867,
+        "random_assignment_exact_inner": 1685.3369913015706
+      },
+      "dense_seconds": 12.268394700004137,
+      "sparse_seconds": 4.449915499993949,
+      "speedup": 2.756994981145332,
+      "outer_edges": 1156,
+      "ground_edges": 3687505,
+      "outer_fraction": 0.2822265625,
+      "ground_fraction": 0.0549481064081192,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.42259544244168556,
+        0.4073351170498454,
+        0.42028913887854896
+      ],
+      "random_support_both_trials": [
+        0.7647030947824476,
+        0.7331063573841885,
+        0.7593555134296335
+      ]
+    },
+    {
+      "family": "perturbed",
+      "measures": 64,
+      "points": 128,
+      "seed": 2,
+      "exact_squared_cost": 0.09296021596092943,
+      "squared_costs": {
+        "dsw_sw": 0.11733056908582767,
+        "dsw_outer_exact_inner": 0.09296021596092943,
+        "random_outer_exact_inner": 0.40272365786129455,
+        "random_support_both": 0.7850952998349996,
+        "random_assignment_exact_inner": 1.4955894072540503
+      },
+      "relative_error_percent": {
+        "dsw_sw": 26.21589555594507,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 333.22151707409614,
+        "random_support_both": 744.5497804834812,
+        "random_assignment_exact_inner": 1508.8488949752834
+      },
+      "dense_seconds": 12.50169889999961,
+      "sparse_seconds": 5.74908460000006,
+      "speedup": 2.1745546934549336,
+      "outer_edges": 1112,
+      "ground_edges": 3495693,
+      "outer_fraction": 0.271484375,
+      "ground_fraction": 0.052089884877204895,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.38566771635425007,
+        0.38581183235677186,
+        0.43669142487286183
+      ],
+      "random_support_both_trials": [
+        0.7676093435341181,
+        0.768096556391586,
+        0.8195799995792947
+      ]
+    },
+    {
+      "family": "mixture",
+      "measures": 64,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.15717924826721363,
+      "squared_costs": {
+        "dsw_sw": 0.19236618635059216,
+        "dsw_outer_exact_inner": 0.15717924826721363,
+        "random_outer_exact_inner": 1.1124140833372471,
+        "random_support_both": 1.564175233374138,
+        "random_assignment_exact_inner": 2.9139983356876975
+      },
+      "relative_error_percent": {
+        "dsw_sw": 22.38650360737108,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 607.7359738011216,
+        "random_support_both": 895.1537818242721,
+        "random_assignment_exact_inner": 1753.9332436135178
+      },
+      "dense_seconds": 11.806683000002522,
+      "sparse_seconds": 4.138312600000063,
+      "speedup": 2.8530186433964273,
+      "outer_edges": 1194,
+      "ground_edges": 3953897,
+      "outer_fraction": 0.29150390625,
+      "ground_fraction": 0.058917656540870667,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        1.1676629865192432,
+        1.214649211020007,
+        0.9549300524724913
+      ],
+      "random_support_both_trials": [
+        1.6197147782799952,
+        1.6543494982732265,
+        1.4184614235691924
+      ]
+    },
+    {
+      "family": "mixture",
+      "measures": 64,
+      "points": 128,
+      "seed": 1,
+      "exact_squared_cost": 0.14197773083301676,
+      "squared_costs": {
+        "dsw_sw": 0.17384106516937903,
+        "dsw_outer_exact_inner": 0.14197773083301676,
+        "random_outer_exact_inner": 1.0670417544199862,
+        "random_support_both": 1.4720900430558626,
+        "random_assignment_exact_inner": 2.772620642126045
+      },
+      "relative_error_percent": {
+        "dsw_sw": 22.44248738827743,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 651.5557180407103,
+        "random_support_both": 936.845732368565,
+        "random_assignment_exact_inner": 1852.8560048526112
+      },
+      "dense_seconds": 13.32071270000597,
+      "sparse_seconds": 6.096235700009856,
+      "speedup": 2.1850717976643246,
+      "outer_edges": 1186,
+      "ground_edges": 3952888,
+      "outer_fraction": 0.28955078125,
+      "ground_fraction": 0.058902621269226074,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        1.0846560129625682,
+        1.0938418203268254,
+        1.0226274299705649
+      ],
+      "random_support_both_trials": [
+        1.4943874932757353,
+        1.4909749024552772,
+        1.4309077334365752
+      ]
+    },
+    {
+      "family": "mixture",
+      "measures": 64,
+      "points": 128,
+      "seed": 2,
+      "exact_squared_cost": 0.1564582845810228,
+      "squared_costs": {
+        "dsw_sw": 0.19128377091728666,
+        "dsw_outer_exact_inner": 0.1564582845810228,
+        "random_outer_exact_inner": 1.1092175721054989,
+        "random_support_both": 1.5529325489247807,
+        "random_assignment_exact_inner": 2.892306146387197
+      },
+      "relative_error_percent": {
+        "dsw_sw": 22.258640013548973,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 608.9541950915897,
+        "random_support_both": 892.5537360219402,
+        "random_assignment_exact_inner": 1748.6116948888061
+      },
+      "dense_seconds": 13.37717100000009,
+      "sparse_seconds": 5.7882092999934684,
+      "speedup": 2.311106994699584,
+      "outer_edges": 1224,
+      "ground_edges": 4018094,
+      "outer_fraction": 0.298828125,
+      "ground_fraction": 0.059874266386032104,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        1.0190956746836484,
+        1.2117348544999513,
+        1.0968221871328971
+      ],
+      "random_support_both_trials": [
+        1.4659802375949988,
+        1.6521667504025537,
+        1.54065065877679
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 64,
+      "seed": 0,
+      "exact_squared_cost": 0.6292698941980152,
+      "squared_costs": {
+        "dsw_sw": 0.6955573732761156,
+        "dsw_outer_exact_inner": 0.6441189037973941,
+        "random_outer_exact_inner": 0.6630196899882536,
+        "random_support_both": 1.1622586681714808,
+        "random_assignment_exact_inner": 0.80126312713014
+      },
+      "relative_error_percent": {
+        "dsw_sw": 10.534029943158446,
+        "dsw_outer_exact_inner": 2.359720326093712,
+        "random_outer_exact_inner": 5.363325991187209,
+        "random_support_both": 84.69955084260677,
+        "random_assignment_exact_inner": 27.33218838497349
+      },
+      "dense_seconds": 1.3629770000115968,
+      "sparse_seconds": 1.5265166999888606,
+      "speedup": 0.8928674019888173,
+      "outer_edges": 1605,
+      "ground_edges": 2326268,
+      "outer_fraction": 0.391845703125,
+      "ground_fraction": 0.1386563777923584,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.6650529225253135,
+        0.6624383204567402,
+        0.6615678269827068
+      ],
+      "random_support_both_trials": [
+        1.1688206836805066,
+        1.1563563040042593,
+        1.1615990168296766
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 64,
+      "seed": 1,
+      "exact_squared_cost": 0.6288915546117753,
+      "squared_costs": {
+        "dsw_sw": 0.6977151295161987,
+        "dsw_outer_exact_inner": 0.6468728403690196,
+        "random_outer_exact_inner": 0.6588820678502806,
+        "random_support_both": 1.155526272637467,
+        "random_assignment_exact_inner": 0.8037037077660972
+      },
+      "relative_error_percent": {
+        "dsw_sw": 10.943631600667521,
+        "dsw_outer_exact_inner": 2.859202930200656,
+        "random_outer_exact_inner": 4.768789311699208,
+        "random_support_both": 83.74014791004656,
+        "random_assignment_exact_inner": 27.7968676590412
+      },
+      "dense_seconds": 1.0293469000025652,
+      "sparse_seconds": 1.3675743000057992,
+      "speedup": 0.7526807867025582,
+      "outer_edges": 1602,
+      "ground_edges": 2324914,
+      "outer_fraction": 0.39111328125,
+      "ground_fraction": 0.13857567310333252,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.6562740718881372,
+        0.6651411248556944,
+        0.65523100680701
+      ],
+      "random_support_both_trials": [
+        1.1530814808643783,
+        1.155074301198579,
+        1.1584230358494443
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 64,
+      "seed": 2,
+      "exact_squared_cost": 0.6243021112082523,
+      "squared_costs": {
+        "dsw_sw": 0.694187137221006,
+        "dsw_outer_exact_inner": 0.6423015117847266,
+        "random_outer_exact_inner": 0.654534222912178,
+        "random_support_both": 1.1676268281332425,
+        "random_assignment_exact_inner": 0.7872985093251741
+      },
+      "relative_error_percent": {
+        "dsw_sw": 11.194103745300602,
+        "dsw_outer_exact_inner": 2.883123451503136,
+        "random_outer_exact_inner": 4.842545165419277,
+        "random_support_both": 87.02913335876099,
+        "random_assignment_exact_inner": 26.108577112043452
+      },
+      "dense_seconds": 0.9964745999895968,
+      "sparse_seconds": 1.3144358999998076,
+      "speedup": 0.7581005661742369,
+      "outer_edges": 1579,
+      "ground_edges": 2265225,
+      "outer_fraction": 0.385498046875,
+      "ground_fraction": 0.13501793146133423,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.65829213168044,
+        0.6541527042856479,
+        0.6511578327704461
+      ],
+      "random_support_both_trials": [
+        1.1688427783607582,
+        1.1663404055813107,
+        1.1676973004576583
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.45006790265552715,
+      "squared_costs": {
+        "dsw_sw": 0.5455004582367455,
+        "dsw_outer_exact_inner": 0.4590052445270614,
+        "random_outer_exact_inner": 0.46832251548968756,
+        "random_support_both": 1.119701386814454,
+        "random_assignment_exact_inner": 0.5441410376695683
+      },
+      "relative_error_percent": {
+        "dsw_sw": 21.204034995195055,
+        "dsw_outer_exact_inner": 1.9857763281499061,
+        "random_outer_exact_inner": 4.0559686052822395,
+        "random_support_both": 148.7849900443691,
+        "random_assignment_exact_inner": 20.901987113274075
+      },
+      "dense_seconds": 4.522370500009856,
+      "sparse_seconds": 2.575400500005344,
+      "speedup": 1.755987272659329,
+      "outer_edges": 1604,
+      "ground_edges": 5408009,
+      "outer_fraction": 0.3916015625,
+      "ground_fraction": 0.08058561384677887,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.46653154840253086,
+        0.4716697531979538,
+        0.4667662448685781
+      ],
+      "random_support_both_trials": [
+        1.1191127204046478,
+        1.1167951202991389,
+        1.1231963197395758
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 128,
+      "seed": 1,
+      "exact_squared_cost": 0.44709381623410455,
+      "squared_costs": {
+        "dsw_sw": 0.5402548800179994,
+        "dsw_outer_exact_inner": 0.45648949932315147,
+        "random_outer_exact_inner": 0.4644161893199407,
+        "random_support_both": 1.1122963875023197,
+        "random_assignment_exact_inner": 0.5390939511000972
+      },
+      "relative_error_percent": {
+        "dsw_sw": 20.8370280243631,
+        "dsw_outer_exact_inner": 2.1015014629786815,
+        "random_outer_exact_inner": 3.8744380836539993,
+        "random_support_both": 148.78366622720316,
+        "random_assignment_exact_inner": 20.57736688038201
+      },
+      "dense_seconds": 4.56291959999362,
+      "sparse_seconds": 2.87386819999665,
+      "speedup": 1.5877275095632217,
+      "outer_edges": 1563,
+      "ground_edges": 5272036,
+      "outer_fraction": 0.381591796875,
+      "ground_fraction": 0.07855945825576782,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.4675740392466766,
+        0.46476599283133757,
+        0.46090853588180786
+      ],
+      "random_support_both_trials": [
+        1.1140196183229458,
+        1.1143883361931897,
+        1.1084812079908237
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 128,
+      "seed": 2,
+      "exact_squared_cost": 0.44684832982474987,
+      "squared_costs": {
+        "dsw_sw": 0.5455682583130732,
+        "dsw_outer_exact_inner": 0.45586649223136466,
+        "random_outer_exact_inner": 0.4625735595326638,
+        "random_support_both": 1.1131821237578043,
+        "random_assignment_exact_inner": 0.5331533002537443
+      },
+      "relative_error_percent": {
+        "dsw_sw": 22.092491321840782,
+        "dsw_outer_exact_inner": 2.018170776234442,
+        "random_outer_exact_inner": 3.519142549795645,
+        "random_support_both": 149.11855980179783,
+        "random_assignment_exact_inner": 19.314153073559098
+      },
+      "dense_seconds": 4.561777399998391,
+      "sparse_seconds": 2.576674500000081,
+      "speedup": 1.7704127548893924,
+      "outer_edges": 1592,
+      "ground_edges": 5329054,
+      "outer_fraction": 0.388671875,
+      "ground_fraction": 0.07940909266471863,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.460607243595631,
+        0.46589496049385776,
+        0.4612184745085025
+      ],
+      "random_support_both_trials": [
+        1.1111594795234714,
+        1.1148217971018854,
+        1.113565094648056
+      ]
+    },
+    {
+      "family": "deformed",
+      "measures": 128,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.08591087235491557,
+      "squared_costs": {
+        "dsw_sw": 0.10409216922765277,
+        "dsw_outer_exact_inner": 0.08591087235491557,
+        "random_outer_exact_inner": 0.8463483168686078,
+        "random_support_both": 1.1950043257347822,
+        "random_assignment_exact_inner": 2.350287167579328
+      },
+      "relative_error_percent": {
+        "dsw_sw": 21.162975505156677,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 885.1469245617342,
+        "random_support_both": 1290.9814822947815,
+        "random_assignment_exact_inner": 2635.7272754370433
+      },
+      "dense_seconds": 45.32748609999544,
+      "sparse_seconds": 12.984654900006717,
+      "speedup": 3.490850272807173,
+      "outer_edges": 2946,
+      "ground_edges": 9716698,
+      "outer_fraction": 0.1798095703125,
+      "ground_fraction": 0.03619752079248428,
+      "random_outer_exact_inner_trials": [
+        0.8336780974874991,
+        0.8526810809757531,
+        0.8526857721425714
+      ],
+      "random_support_both_trials": [
+        1.1892267954820934,
+        1.2004931173716045,
+        1.195293064350649
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 256,
+      "seed": 0,
+      "exact_squared_cost": 0.06929086690916447,
+      "squared_costs": {
+        "dsw_sw": 0.10544227231800513,
+        "dsw_outer_exact_inner": 0.06929086690916447,
+        "random_outer_exact_inner": 0.8668307443838926,
+        "random_support_both": 1.2343161542098138,
+        "random_assignment_exact_inner": 2.3314061728328763
+      },
+      "relative_error_percent": {
+        "dsw_sw": 52.17340613768427,
+        "dsw_outer_exact_inner": 0.0,
+        "random_outer_exact_inner": 1151.0028854455634,
+        "random_support_both": 1681.354757515037,
+        "random_assignment_exact_inner": 3264.665903067988
+      },
+      "dense_seconds": 64.10424849999254,
+      "sparse_seconds": 13.94939730000624,
+      "speedup": 4.5954851755468935,
+      "outer_edges": 992,
+      "ground_edges": 7228558,
+      "outer_fraction": 0.2421875,
+      "ground_fraction": 0.026928476989269257,
+      "random_outer_exact_inner_trials": [
+        0.8657150999645322,
+        0.8955746882141691,
+        0.8392024449729766
+      ],
+      "random_support_both_trials": [
+        1.2273374449991974,
+        1.2685082397884877,
+        1.2071027778417562
+      ],
+      "random_baseline_solver": "CSR"
+    },
+    {
+      "family": "deformed",
+      "measures": 256,
+      "points": 64,
+      "seed": 0,
+      "exact_squared_cost": 0.10285624228988581,
+      "squared_costs": {
+        "dsw_sw": 0.20148124367578935,
+        "dsw_outer_exact_inner": 0.1911466519097122,
+        "random_outer_exact_inner": 0.8340701696861829,
+        "random_support_both": 1.0692813343034018,
+        "random_assignment_exact_inner": 2.261656368302475
+      },
+      "relative_error_percent": {
+        "dsw_sw": 95.88625754763905,
+        "dsw_outer_exact_inner": 85.83864980308373,
+        "random_outer_exact_inner": 710.9086537844478,
+        "random_support_both": 939.588177147074,
+        "random_assignment_exact_inner": 2098.851832374272
+      },
+      "dense_seconds": 28.426133500004653,
+      "sparse_seconds": 9.46540559999994,
+      "speedup": 3.0031606358215472,
+      "outer_edges": 7179,
+      "ground_edges": 10062480,
+      "outer_fraction": 0.1095428466796875,
+      "ground_fraction": 0.03748565912246704,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.8560063273138532,
+        0.8326574339949664,
+        0.8135467477497289
+      ],
+      "random_support_both_trials": [
+        1.0916651923940883,
+        1.0688381251671615,
+        1.0473406853489553
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 128,
+      "points": 128,
+      "seed": 0,
+      "exact_squared_cost": 0.4398992462656507,
+      "squared_costs": {
+        "dsw_sw": 0.5422326491427816,
+        "dsw_outer_exact_inner": 0.4571593157515381,
+        "random_outer_exact_inner": 0.46532141302755825,
+        "random_support_both": 1.108283757509217,
+        "random_assignment_exact_inner": 0.5394465252385373
+      },
+      "relative_error_percent": {
+        "dsw_sw": 23.262918440040423,
+        "dsw_outer_exact_inner": 3.923641523010078,
+        "random_outer_exact_inner": 5.779088502132912,
+        "random_support_both": 151.9403629166338,
+        "random_assignment_exact_inner": 22.62956343252542
+      },
+      "dense_seconds": 17.57024790000287,
+      "sparse_seconds": 6.089177799993195,
+      "speedup": 2.885487741879126,
+      "outer_edges": 3572,
+      "ground_edges": 12044701,
+      "outer_fraction": 0.218017578125,
+      "ground_fraction": 0.044870007783174515,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.46597712955851156,
+        0.4660876591736602,
+        0.46389945035050295
+      ],
+      "random_support_both_trials": [
+        1.111102884784586,
+        1.10683399241937,
+        1.1069143953236948
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 256,
+      "seed": 0,
+      "exact_squared_cost": 0.30899064117340463,
+      "squared_costs": {
+        "dsw_sw": 0.4359122114815607,
+        "dsw_outer_exact_inner": 0.3161089618437794,
+        "random_outer_exact_inner": 0.3182023882125306,
+        "random_support_both": 1.0801096226507123,
+        "random_assignment_exact_inner": 0.3567514441276919
+      },
+      "relative_error_percent": {
+        "dsw_sw": 41.07618594083179,
+        "dsw_outer_exact_inner": 2.303733421615183,
+        "random_outer_exact_inner": 2.9812382032491294,
+        "random_support_both": 249.56062699794128,
+        "random_assignment_exact_inner": 15.457038689881882
+      },
+      "dense_seconds": 25.790167400002247,
+      "sparse_seconds": 5.935347899998305,
+      "speedup": 4.345182091181144,
+      "outer_edges": 1572,
+      "ground_edges": 11573762,
+      "outer_fraction": 0.3837890625,
+      "ground_fraction": 0.04311562329530716,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.31735669136458733,
+        0.3183182137194188,
+        0.31893225955358573
+      ],
+      "random_support_both_trials": [
+        1.0793845081335207,
+        1.079106706391422,
+        1.0818376534271943
+      ]
+    },
+    {
+      "family": "gaussian",
+      "measures": 256,
+      "points": 64,
+      "seed": 0,
+      "exact_squared_cost": 0.6003428320852771,
+      "squared_costs": {
+        "dsw_sw": 0.6961721893873807,
+        "dsw_outer_exact_inner": 0.6444095744425236,
+        "random_outer_exact_inner": 0.6622597866898706,
+        "random_support_both": 1.1670273613423816,
+        "random_assignment_exact_inner": 0.807595926720764
+      },
+      "relative_error_percent": {
+        "dsw_sw": 15.96243882337073,
+        "dsw_outer_exact_inner": 7.34026293012972,
+        "random_outer_exact_inner": 10.313599379462307,
+        "random_support_both": 94.39348634991424,
+        "random_assignment_exact_inner": 34.522456762846325
+      },
+      "dense_seconds": 16.141727299997,
+      "sparse_seconds": 6.689166600001045,
+      "speedup": 2.413114856489668,
+      "outer_edges": 7623,
+      "ground_edges": 11062116,
+      "outer_fraction": 0.1163177490234375,
+      "ground_fraction": 0.041209593415260315,
+      "random_baseline_solver": "dense masked",
+      "random_outer_exact_inner_trials": [
+        0.6617185116097839,
+        0.6619878539350708,
+        0.6630729945247572
+      ],
+      "random_support_both_trials": [
+        1.1661169257562038,
+        1.1677217343102155,
+        1.167243423960725
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "measures": 8,
+  "points": 30,
+  "seed": 18,
+  "slices_per_level": 32,
+  "exact_squared_cost": 101.45737946459633,
+  "sliced_squared_cost": 101.45862920786035,
+  "relative_error_percent": 0.0012317913892667676,
+  "same_outer_pairs": 8,
+  "same_point_pairs": 216,
+  "outer_edges": 14,
+  "ground_edges": 5827
+}
