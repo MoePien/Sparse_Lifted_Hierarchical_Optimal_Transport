@@ -46,24 +46,27 @@ def main():
     source = np.stack(source)
     target = np.stack(target)[rng.permutation(size)]
     exact = exact_wow(source, target, return_point_assignment=True)
-    sliced_results = [
-        sparse_wow(source, target, outer_slices=count, inner_slices=inner_count,
-                   seed=26, return_point_assignment=True)
-        for count in outer_counts
-    ]
-    display_order = sorted(
-        zip(outer_counts, sliced_results), key=lambda pair: pair[0], reverse=True
-    )
+    plotted_budgets = [(count, inner_count) for count in outer_counts]
+    if args.slices is None and 1 in outer_counts and (1, 2) not in plotted_budgets:
+        # Compare inner support at the single-slice outer assignment in the figure.
+        plotted_budgets.append((1, 2))
+    sliced_results = {
+        (outer, inner): sparse_wow(source, target, outer_slices=outer, inner_slices=inner,
+                                  seed=26, return_point_assignment=True)
+        for outer, inner in plotted_budgets
+    }
+    display_order = sorted(plotted_budgets, reverse=True)
     labels = ["Exact WoW", *(
-        f"Sliced support\nL = {count}, K = {inner_count}" for count, _ in display_order
+        f"Sliced support\nL = {outer}, K = {inner}" for outer, inner in display_order
     )]
-    display_results = (exact, *(result for _, result in display_order))
+    display_results = (exact, *(sliced_results[budget] for budget in display_order))
     plot_snapshots(source, target, display_results, (-4.3, 4.25), (-2.2, 2.85),
                    args.output, args.preview, height=4.8, column_labels=labels,
-                   title="Warped circles with different outer slice budgets")
+                   title="Warped circles with different slice budgets")
 
     comparisons = []
-    for count, sliced in zip(outer_counts, sliced_results):
+    for count in outer_counts:
+        sliced = sliced_results[count, inner_count]
         same_outer = exact.assignment == sliced.assignment
         same_points = np.sum((exact.point_assignment == sliced.point_assignment) & same_outer[:, None])
         comparisons.append({
