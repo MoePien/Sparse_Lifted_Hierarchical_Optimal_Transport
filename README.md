@@ -4,6 +4,8 @@ Compare two batches of point clouds and find which clouds and points match. The 
 
 ## Quick start
 
+Requires Python 3.10 or later.
+
 ```sh
 python -m pip install git+https://github.com/MoePien/Sparse_Lifted_Hierarchical_Optimal_Transport.git
 ```
@@ -27,7 +29,7 @@ reference = exact_wow(source, target)
 
 Both batches have shape `(clouds, points, dimensions)` and uniform weights. Use more `outer_slices` or `inner_slices` to consider more candidate pairs. Set `inner_slices=None` to solve point matching exactly for each candidate cloud pair.
 
-The optional C extension builds and scores sparse point graphs. It ran **1.23–1.61× faster** end to end across three single-threaded benchmark cases. A source install builds the extension when a C compiler is available. The NumPy fallback uses the same API. [Native benchmark results](benchmarks/native-results.json)
+The optional C extension builds and scores sparse point graphs. It ran **1.23–1.61× faster** end to end across three single-threaded benchmarks on 64-bit Windows with Python 3.12. A source install builds the extension when a C compiler is available. The same Python API uses NumPy when the extension is unavailable. [Native benchmark results](benchmarks/native-results.json)
 
 ## Examples and benchmarks
 
