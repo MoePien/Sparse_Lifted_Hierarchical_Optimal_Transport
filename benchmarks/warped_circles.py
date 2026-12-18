@@ -51,8 +51,14 @@ def main():
                    seed=26, return_point_assignment=True)
         for count in outer_counts
     ]
-    labels = ["Exact WoW", *[f"Sliced support\nL = {count}, K = {inner_count}" for count in outer_counts]]
-    plot_snapshots(source, target, (exact, *sliced_results), (-4.3, 4.25), (-2.2, 2.85),
+    display_order = sorted(
+        zip(outer_counts, sliced_results), key=lambda pair: pair[0], reverse=True
+    )
+    labels = ["Exact WoW", *(
+        f"Sliced support\nL = {count}, K = {inner_count}" for count, _ in display_order
+    )]
+    display_results = (exact, *(result for _, result in display_order))
+    plot_snapshots(source, target, display_results, (-4.3, 4.25), (-2.2, 2.85),
                    args.output, args.preview, height=4.8, column_labels=labels,
                    title="Warped circles with different outer slice budgets")
 
