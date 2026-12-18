@@ -35,7 +35,7 @@ Both batches have shape `(clouds, points, dimensions)` and uniform weights. Use 
 
 ## Citation
 
-If you use this library in your work, please cite both papers.
+This library has no accompanying paper. If you use it for scientific research, please cite the two papers it builds on.
 
 - Ian Hsieh, Soumya Snigdha Kundu, Tom Vercauteren, and Reuben Dorent. [*SinkSLOT: Sinkhorn via Sparse Lifted Optimal Transport*](https://arxiv.org/abs/2608.28262). arXiv:2608.28262, 2026.
 - Moritz Piening and Robert Beinert. [*Slicing Wasserstein over Wasserstein via Functional Optimal Transport*](https://proceedings.iclr.cc/paper_files/paper/2026/hash/88549904b871acbd676fb7c81581b0c2-Abstract-Conference.html). ICLR, 2026.
