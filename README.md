@@ -27,11 +27,14 @@ reference = exact_wow(source, target)
 
 Both batches have shape `(clouds, points, dimensions)` and uniform weights. Use more `outer_slices` or `inner_slices` to consider more candidate pairs. Set `inner_slices=None` to solve point matching exactly for each candidate cloud pair.
 
+The optional C extension builds and scores sparse point graphs. It ran **1.23–1.61× faster** end to end across three single-threaded benchmark cases. A source install builds the extension when a C compiler is available. The NumPy fallback uses the same API. [Native benchmark results](benchmarks/native-results.json)
+
 ## Examples and benchmarks
 
 - [Blog walkthrough](https://moepien.github.io/blog/sliced-wow/) and [how slicing gives a transport plan](benchmarks/dsw-plan.svg).
 - [Growing circles](benchmarks/circles.svg) and [warped circles](benchmarks/warped-circles.svg), interpolated by moving matched points linearly.
 - [Scaling and random baselines](benchmarks/scaling.svg) with [raw results](benchmarks/results.json). To reproduce from a checkout, install with `python -m pip install -e ".[benchmark]"` and run `python benchmarks/run.py`, then `python benchmarks/plot.py`.
+- Run `python benchmarks/native.py` from a checkout with the C extension built to compare it with the NumPy fallback.
 
 ## Citation
 

@@ -13,6 +13,11 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import min_weight_full_bipartite_matching
 from scipy.spatial.distance import cdist
 
+try:
+    from . import _kernels
+except ImportError:
+    _kernels = None
+
 FloatArray = NDArray[np.float64]
 IntArray = NDArray[np.intp]
 
@@ -181,27 +186,99 @@ def _dense_outer_costs(first: FloatArray, second: FloatArray) -> FloatArray:
     return np.array([[_exact_inner_assignment(x, y)[0] for y in second] for x in first])
 
 
+def _inner_assignments(
+    first: FloatArray,
+    second: FloatArray,
+    outer_edges: IntArray,
+    inner_support: Iterable[IntArray] | None,
+) -> Iterable[tuple[float, IntArray, int]]:
+    size, points, _ = first.shape
+    supports = iter(inner_support) if inner_support is not None else None
+    for edge in outer_edges:
+        i, j = divmod(int(edge), size)
+        if supports is None:
+            cost, assignment = _exact_inner_assignment(first[i], second[j])
+            yield cost, assignment, points * points
+            continue
+        edges = next(supports)
+        cost, assignment = _supported_inner_assignment(first[i], second[j], edges)
+        yield cost, assignment, edges.size
+
+
+def _native_inner_assignments(
+    first: FloatArray,
+    second: FloatArray,
+    outer_edges: IntArray,
+    first_ranks: IntArray,
+    second_order: IntArray,
+) -> Iterable[tuple[float, IntArray, int]]:
+    size, points, _ = first.shape
+    first = np.require(first, requirements=("C", "A"))
+    second = np.require(second, requirements=("C", "A"))
+    ranks = np.require(first_ranks, dtype=np.intc, requirements=("C", "A"))
+    order = np.require(second_order, dtype=np.intc, requirements=("C", "A"))
+    capacity = points * min(points, ranks.shape[1])
+    pointers = np.empty(points + 1, dtype=np.intc)
+    columns = np.empty(capacity, dtype=np.intc)
+    costs = np.empty(capacity)
+    weights = np.empty(capacity)
+    selected = np.empty(points)
+
+    for edge in outer_edges:
+        i, j = divmod(int(edge), size)
+        count = _kernels.inner_graph(
+            first[i], second[j], ranks[i], order[j], pointers, columns, costs, weights
+        )
+        if count == points:
+            yield _mean(costs[:count]), columns[:count].copy(), count
+        elif count == points * points:
+            cost, assignment = _dense_assignment(costs[:count].reshape(points, points))
+            yield cost, assignment, count
+        else:
+            graph = csr_matrix((weights[:count], columns[:count], pointers), shape=(points, points))
+            _, assignment = min_weight_full_bipartite_matching(graph)
+            # SciPy's 32-bit indices can use the native long buffer format on Windows.
+            matches = np.ascontiguousarray(assignment, dtype=np.intc).view(np.intc)
+            _kernels.selected_costs(
+                pointers, columns[:count], costs[:count], matches, selected
+            )
+            yield _mean(selected), assignment, count
+
+
+def _sliced_inner_assignments(
+    first: FloatArray,
+    second: FloatArray,
+    outer_edges: IntArray,
+    first_ranks: IntArray,
+    second_order: IntArray,
+) -> Iterable[tuple[float, IntArray, int]]:
+    size, points, _ = first.shape
+    if _kernels is not None and points * min(points, first_ranks.shape[1]) <= np.iinfo(np.intc).max:
+        return _native_inner_assignments(first, second, outer_edges, first_ranks, second_order)
+    supports = _inner_support(outer_edges, size, first_ranks, second_order)
+    return _inner_assignments(first, second, outer_edges, supports)
+
+
+def _nested_assignment(
+    size: int, outer_edges: IntArray, inner_assignments: Iterable[tuple[float, IntArray, int]]
+) -> WoWResult:
+    outer_costs = np.empty(outer_edges.size)
+    ground_edges = 0
+    for offset, (cost, _, edge_count) in enumerate(inner_assignments):
+        outer_costs[offset] = cost
+        ground_edges += edge_count
+    cost, assignment = _supported_assignment(size, outer_edges, outer_costs)
+    return WoWResult(cost, assignment, outer_edges.size, ground_edges)
+
+
 def _solve_supported(
     first: FloatArray,
     second: FloatArray,
     outer_edges: IntArray,
     inner_support: Iterable[IntArray] | None,
 ) -> WoWResult:
-    size, points, _ = first.shape
-    outer_costs = np.empty(outer_edges.size)
-    ground_edges = 0
-    supports = iter(inner_support) if inner_support is not None else None
-    for offset, edge in enumerate(outer_edges):
-        i, j = divmod(int(edge), size)
-        if supports is None:
-            outer_costs[offset] = _exact_inner_assignment(first[i], second[j])[0]
-            ground_edges += points * points
-            continue
-        edges = next(supports)
-        outer_costs[offset] = _supported_inner_assignment(first[i], second[j], edges)[0]
-        ground_edges += edges.size
-    cost, assignment = _supported_assignment(size, outer_edges, outer_costs)
-    return WoWResult(cost, assignment, outer_edges.size, ground_edges)
+    assignments = _inner_assignments(first, second, outer_edges, inner_support)
+    return _nested_assignment(first.shape[0], outer_edges, assignments)
 
 
 def _exact_point_assignment(first: FloatArray, second: FloatArray, outer: IntArray) -> IntArray:
@@ -254,22 +331,21 @@ def sparse_wow(
     outer_edges = _outer_support(
         first, second, outer_slices, bandwidth, np.random.default_rng(outer_seed)
     )
-    supports = None
-    if inner_slices is not None:
-        first_ranks, second_order = _inner_orders(
-            first, second, inner_slices, np.random.default_rng(inner_seed)
-        )
-        supports = _inner_support(outer_edges, first.shape[0], first_ranks, second_order)
-    result = _solve_supported(first, second, outer_edges, supports)
+    if inner_slices is None:
+        result = _solve_supported(first, second, outer_edges, None)
+        if return_point_assignment:
+            inner = _exact_point_assignment(first, second, result.assignment)
+            return replace(result, point_assignment=inner)
+        return result
+
+    size = first.shape[0]
+    ranks, order = _inner_orders(first, second, inner_slices, np.random.default_rng(inner_seed))
+    assignments = _sliced_inner_assignments(first, second, outer_edges, ranks, order)
+    result = _nested_assignment(size, outer_edges, assignments)
     if not return_point_assignment:
         return result
-    if inner_slices is None:
-        inner = _exact_point_assignment(first, second, result.assignment)
-    else:
-        chosen_edges = np.arange(first.shape[0], dtype=np.intp) * first.shape[0] + result.assignment
-        chosen_supports = _inner_support(chosen_edges, first.shape[0], first_ranks, second_order)
-        inner = np.stack([
-            _supported_inner_assignment(x, second[j], edges)[1]
-            for x, j, edges in zip(first, result.assignment, chosen_supports)
-        ])
+
+    chosen_edges = np.arange(size, dtype=np.intp) * size + result.assignment
+    chosen = _sliced_inner_assignments(first, second, chosen_edges, ranks, order)
+    inner = np.stack([assignment for _, assignment, _ in chosen])
     return replace(result, point_assignment=inner)

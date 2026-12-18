@@ -1,10 +1,12 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from numpy.testing import assert_array_equal
 from scipy.optimize import linear_sum_assignment
 
 from sparse_wow import exact_wow, sparse_wow
+from sparse_wow import _wow
 from sparse_wow._wow import _supported_assignment
 
 
@@ -95,6 +97,22 @@ class WoWTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs):
                 with self.assertRaises(ValueError):
                     sparse_wow([[[0]]], [[[1]]], **kwargs)
+
+    @unittest.skipIf(_wow._kernels is None, "optional C extension is unavailable")
+    def test_native_matches_fallback(self):
+        rng = np.random.default_rng(42)
+        first = rng.standard_normal((7, 67, 5))[::-1, :, ::-1]
+        second = rng.standard_normal(first.shape)[:, ::-1]
+        for slices in (1, 7, 32):
+            with self.subTest(slices=slices):
+                options = {"inner_slices": slices, "seed": 7, "return_point_assignment": True}
+                native = sparse_wow(first, second, **options)
+                with patch.object(_wow, "_kernels", None):
+                    fallback = sparse_wow(first, second, **options)
+                self.assertAlmostEqual(native.squared_cost, fallback.squared_cost, places=12)
+                self.assertEqual(native.ground_edges, fallback.ground_edges)
+                assert_array_equal(native.assignment, fallback.assignment)
+                assert_array_equal(native.point_assignment, fallback.point_assignment)
 
 
 if __name__ == "__main__":

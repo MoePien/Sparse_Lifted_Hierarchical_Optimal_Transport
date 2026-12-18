@@ -1,0 +1,82 @@
+{
+  "runtime": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "blas_threads": 1
+  },
+  "parameters": {
+    "data_seed": 0,
+    "support_seed": 10000,
+    "outer_slices": 32,
+    "inner_slices": 32,
+    "repeats": 3
+  },
+  "cases": [
+    {
+      "family": "deformed",
+      "measures": 64,
+      "points": 64,
+      "seconds": {
+        "numpy": [
+          2.439294099996914,
+          1.7611998999927891,
+          1.853600499991444
+        ],
+        "c": [
+          1.2736121999914758,
+          1.3574794000014663,
+          1.3750965999934124
+        ]
+      },
+      "speedup": 1.3654722863488329,
+      "squared_cost": 0.10933069956437022,
+      "outer_edges": 1234,
+      "ground_edges": 1726735
+    },
+    {
+      "family": "gaussian",
+      "measures": 64,
+      "points": 128,
+      "seconds": {
+        "numpy": [
+          4.131681899991236,
+          5.3797126999998,
+          3.8174359999975422
+        ],
+        "c": [
+          2.572361300000921,
+          2.639447800000198,
+          1.9090441000007559
+        ]
+      },
+      "speedup": 1.6061825762927457,
+      "squared_cost": 0.5455004582367455,
+      "outer_edges": 1604,
+      "ground_edges": 5408009
+    },
+    {
+      "family": "deformed",
+      "measures": 128,
+      "points": 128,
+      "seconds": {
+        "numpy": [
+          19.509190299999318,
+          20.784661300000153,
+          19.95959280000534
+        ],
+        "c": [
+          15.207088900002418,
+          16.22864319999644,
+          16.396106600004714
+        ]
+      },
+      "speedup": 1.2298990466442516,
+      "squared_cost": 0.10409216922765277,
+      "outer_edges": 2946,
+      "ground_edges": 9716698
+    }
+  ]
+}
