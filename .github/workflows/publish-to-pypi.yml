@@ -43,7 +43,8 @@ jobs:
         run: |
           wheel=(dist/*.whl)
           python -m pip install "${wheel[0]}[pot]"
-          python -c "import ot"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -c "import ot, torch"
           python -m unittest discover -s tests -v
       - name: Test the source build with native kernels
         run: |

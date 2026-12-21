@@ -30,8 +30,10 @@ Arrays have shape `(samples, points, dimensions)`. Pass a list of arrays for sam
 |---|---|
 | `exact`, `sinkhorn`, `support`, `sinkslot` | Either OT level. `support` minimizes cost on sliced edges. `sinkslot` additionally uses the sliced coupling as its KL reference. |
 | `bures_diag`, `bures_full` | Inner Gaussian proxies fitted with diagonal or full covariance. |
-| `sliced`, `InnerCost("linear", reference=cloud)` | Inner sliced-Wasserstein quantile or linearized Wasserstein barycentric embeddings. These and diagonal Bures use squared Euclidean pairwise costs. |
+| `sliced`, `InnerCost("linear", reference=cloud)` | Inner sliced-Wasserstein quantile or linearized Wasserstein barycentric embeddings. |
 | `dsw(x, y, seed=7)`, `vsw(x, y, seed=7)` | Direct sliced distances. With `return_plan=True`, they also return the mean of the lifted outer slice plans. |
+
+Diagonal Bures, sliced Wasserstein, and linearized Wasserstein embed each cloud once. The full outer cost matrix then comes from a batched squared Euclidean distance calculation, saving an inner transport solve per cloud pair.
 
 ### SinkSLOT and sparse acceleration
 
@@ -43,7 +45,8 @@ from sparse_wow import OTSolver, sliced_plan, solve_ot
 a, b = reference[0], candidate[0]
 prior = sliced_plan(a, b, slices=16, seed=7)
 ot = solve_ot(lambda i, j: ((a[i] - b[j]) ** 2).sum(axis=-1),
-              solver=OTSolver("sinkslot", epsilon=0.1), prior=prior)
+              solver=OTSolver("sinkslot", epsilon=0.5, tol=1e-5, max_iter=4000), prior=prior)
+assert ot.converged
 ```
 
 Entropic solvers report `cost` for the transport term and `objective` for the KL-regularized value. Hierarchical `squared_cost` uses the transport terms. Check `converged` and `marginal_error` when choosing epsilon and the iteration limit. Sparse plans use SciPy CSR or PyTorch COO.
