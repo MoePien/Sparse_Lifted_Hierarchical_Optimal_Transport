@@ -39,6 +39,33 @@ class OTSolver:
 
 
 @dataclass(frozen=True)
+class POTSolver:
+    """Balanced dense OT using Python Optimal Transport (`ot.solve`).
+
+    With `reg=None` solve exact OT. A positive `reg` uses KL-regularized
+    Sinkhorn with the independent coupling as its reference.
+    """
+
+    reg: float | None = None
+    tol: float = 1e-6
+    max_iter: int | None = None
+    differentiate_plan: bool = False
+
+    method = "pot"
+    sparse = False
+
+    def __post_init__(self):
+        if self.reg is not None and (not np.isfinite(self.reg) or self.reg <= 0):
+            raise ValueError("POT regularization must be finite and positive or None")
+        if not np.isfinite(self.tol) or self.tol <= 0:
+            raise ValueError("tol must be finite and positive")
+        if self.max_iter is not None:
+            _count(self.max_iter, "max_iter")
+        if self.differentiate_plan and self.reg is None:
+            raise ValueError("differentiating a POT plan requires positive regularization")
+
+
+@dataclass(frozen=True)
 class OTResult:
     """Transport cost, optimized objective, coupling, and marginal diagnostics."""
 
@@ -51,7 +78,7 @@ class OTResult:
 
 
 def _solver(settings):
-    return settings if isinstance(settings, OTSolver) else OTSolver(settings)
+    return settings if isinstance(settings, (OTSolver, POTSolver)) else OTSolver(settings)
 
 
 def _plan(rows, cols, mass, shape):
@@ -332,6 +359,48 @@ def _sinkhorn(cost, a, b, settings, rows, cols, reference, return_plan):
                     marginal_error <= settings.tol)
 
 
+def _solve_pot(cost, a, b, settings, return_plan):
+    try:
+        import ot
+    except ModuleNotFoundError as error:
+        if error.name != "ot":
+            raise
+        raise ImportError("POTSolver requires Python Optimal Transport. Install sparse-wow[pot].") from error
+
+    torch = torch_for(cost)
+    xp = torch or np
+    rows = (a > 0).nonzero(as_tuple=True)[0] if torch else np.flatnonzero(a)
+    cols = (b > 0).nonzero(as_tuple=True)[0] if torch else np.flatnonzero(b)
+    has_zeros = (len(rows), len(cols)) != cost.shape
+    active_cost = cost[rows[:, None], cols] if has_zeros else cost
+    if has_zeros:
+        a = a[rows]
+        b = b[cols]
+    fixed = torch is not None and not settings.differentiate_plan
+    matrix, source, target = (
+        (active_cost.detach(), a.detach(), b.detach()) if fixed else (active_cost, a, b)
+    )
+    solved = ot.solve(matrix, source, target, reg=settings.reg, max_iter=settings.max_iter,
+                      tol=settings.tol, grad="detach" if fixed else "autodiff")
+    mass = solved.plan
+    if not bool(xp.isfinite(mass).all()) or bool((mass < 0).any()):
+        raise ValueError("POT returned invalid transport masses")
+    transport_cost = (mass * active_cost).sum()
+    objective = transport_cost + (solved.value - solved.value_linear) if fixed else solved.value
+    error = _marginal_error(a, b, mass.sum(1), mass.sum(0))
+    plan = None
+    if return_plan:
+        if has_zeros:
+            plan = cost.new_zeros(cost.shape) if torch else np.zeros(cost.shape)
+            plan[rows[:, None], cols] = mass
+        else:
+            plan = mass
+    iterations = (solved.log or {}).get("niter")
+    converged = error <= settings.tol and solved.status in (None, "Converged")
+    return OTResult(transport_cost, objective, plan,
+                    0 if iterations is None else int(iterations) + 1, error, converged)
+
+
 def solve_ot(cost, a=None, b=None, *, solver="exact", prior=None, shape=None, return_plan=True):
     """Solve balanced OT with weights normalized to probability vectors.
 
@@ -340,6 +409,7 @@ def solve_ot(cost, a=None, b=None, *, solver="exact", prior=None, shape=None, re
     `support` minimizes the linear cost on positive prior entries. `sinkslot`
     uses a feasible prior coupling there. Dense `sinkhorn` uses the independent
     coupling as its KL reference. Sparse modes return CSR or torch COO plans.
+    Pass `POTSolver()` to use Python Optimal Transport for a dense problem.
     """
     settings = _solver(solver)
     lazy = callable(cost)
@@ -389,6 +459,8 @@ def solve_ot(cost, a=None, b=None, *, solver="exact", prior=None, shape=None, re
         reference = real_array(reference, cost)
     if cost.shape != ((len(rows),) if settings.sparse else shape) or not bool((torch or np).isfinite(cost).all()):
         raise ValueError("cost must have one finite value for each requested edge")
+    if isinstance(settings, POTSolver):
+        return _solve_pot(cost, a, b, settings, return_plan)
     if settings.method in ("exact", "support"):
         uniform = shape[0] == shape[1] and uniform_a and uniform_b
         return _unregularized(cost, a, b, uniform, rows, cols, return_plan, settings.tol)

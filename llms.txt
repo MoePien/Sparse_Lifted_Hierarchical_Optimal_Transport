@@ -1,0 +1,10 @@
+# sparse-wow
+
+> Python optimal transport for collections of empirical measures, with DSW, VSW, independent inner and outer OT solvers, and the Gromov–Wasserstein third lower bound.
+
+## Documentation
+
+- [Quick start](https://github.com/MoePien/wasserstein-over-wasserstein#quick-start): Install from PyPI and compare collections of point clouds.
+- [Solver guide](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md): Runnable recipes for comparing token embeddings, sampling hierarchical flow matching couplings, and testing two samples of point clouds.
+- [Agent skill](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/skills/sparse-wow/SKILL.md): Solver selection and checks for plans, costs, and convergence.
+- [PyPI package](https://pypi.org/project/sparse-wow/): Supported Python versions and release files.
