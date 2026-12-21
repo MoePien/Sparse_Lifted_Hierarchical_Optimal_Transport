@@ -1,0 +1,356 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "native_extension": false,
+    "threads": 1
+  },
+  "seed": 137,
+  "clouds": 8,
+  "points": 24,
+  "levels": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25
+  ],
+  "repeats": 3,
+  "gaussian_mixtures": {
+    "exact/exact": {
+      "median_ms": 6.517,
+      "squared_costs": [
+        0.253573536,
+        0.321116669,
+        0.462140871,
+        0.672751632,
+        0.952927946,
+        1.268110793
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 0.0
+    },
+    "sinkhorn/sinkhorn": {
+      "median_ms": 210.717,
+      "squared_costs": [
+        0.726538229,
+        0.797145697,
+        0.937192644,
+        1.146371737,
+        1.414642791,
+        1.731492197
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 6.902403002684299e-05,
+      "unconverged_cases": [
+        1,
+        2,
+        3
+      ],
+      "mean_relative_cost_error": 0.98825
+    },
+    "exact/sinkslot": {
+      "median_ms": 16.944,
+      "squared_costs": [
+        0.279113503,
+        0.361669616,
+        0.496948393,
+        0.73878257,
+        1.019130929,
+        1.364677732
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0001230257469544832,
+      "unconverged_cases": [
+        2,
+        4,
+        5
+      ],
+      "mean_relative_cost_error": 0.09102
+    },
+    "sinkslot/sinkslot": {
+      "median_ms": 116.256,
+      "squared_costs": [
+        0.421722223,
+        0.504227572,
+        0.65273197,
+        0.893880103,
+        1.177453204,
+        1.536463914
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.00012088009590416338,
+      "unconverged_cases": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "mean_relative_cost_error": 0.40361
+    },
+    "support/support": {
+      "median_ms": 16.365,
+      "squared_costs": [
+        0.289258769,
+        0.354212156,
+        0.495628216,
+        0.704945154,
+        0.989675912,
+        1.308579771
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 0.07243
+    },
+    "bures_diag/exact": {
+      "median_ms": 0.515,
+      "squared_costs": [
+        0.104066847,
+        0.150642412,
+        0.257947258,
+        0.426293458,
+        0.657643485,
+        0.927503353
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "bures_full/exact": {
+      "median_ms": 0.926,
+      "squared_costs": [
+        0.111473706,
+        0.167682498,
+        0.296379473,
+        0.497057542,
+        0.769257779,
+        1.084438743
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "sliced/exact": {
+      "median_ms": 0.925,
+      "squared_costs": [
+        0.08530781,
+        0.109109721,
+        0.166615583,
+        0.257806085,
+        0.383063104,
+        0.534176685
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "linear/exact": {
+      "median_ms": 3.738,
+      "squared_costs": [
+        0.324505895,
+        0.406387914,
+        0.556383068,
+        0.779447413,
+        1.054564537,
+        1.397758105
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "DSW": {
+      "median_ms": 1.136,
+      "squared_costs": [
+        0.020015472,
+        0.022727743,
+        0.034599707,
+        0.055657531,
+        0.084443404,
+        0.118750784
+      ],
+      "spearman_vs_exact": 1.0
+    },
+    "VSW": {
+      "median_ms": 1.843,
+      "squared_costs": [
+        0.020326857,
+        0.023956,
+        0.035509877,
+        0.049474456,
+        0.068606073,
+        0.084160567
+      ],
+      "spearman_vs_exact": 1.0
+    }
+  },
+  "warped_gaussians": {
+    "exact/exact": {
+      "median_ms": 5.41,
+      "squared_costs": [
+        0.292639127,
+        0.332349345,
+        0.39351644,
+        0.496872461,
+        0.628079941,
+        0.812891658
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 0.0
+    },
+    "sinkhorn/sinkhorn": {
+      "median_ms": 135.786,
+      "squared_costs": [
+        0.74772637,
+        0.775131795,
+        0.845733729,
+        0.960976007,
+        1.123013549,
+        1.334621437
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 2.9875937050151402e-05,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 1.06674
+    },
+    "exact/sinkslot": {
+      "median_ms": 5.619,
+      "squared_costs": [
+        0.396747649,
+        0.428106133,
+        0.509328516,
+        0.600377185,
+        0.742473548,
+        0.931111536
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 2.7567640226280887e-05,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 0.24568
+    },
+    "sinkslot/sinkslot": {
+      "median_ms": 367.439,
+      "squared_costs": [
+        0.541842935,
+        0.578481065,
+        0.661200875,
+        0.758661713,
+        0.902179828,
+        1.088543631
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 9.259173788597752e-05,
+      "unconverged_cases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mean_relative_cost_error": 0.5958
+    },
+    "support/support": {
+      "median_ms": 20.991,
+      "squared_costs": [
+        0.319087064,
+        0.36184552,
+        0.443408716,
+        0.540371694,
+        0.658224417,
+        0.848861219
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": [],
+      "mean_relative_cost_error": 0.08095
+    },
+    "bures_diag/exact": {
+      "median_ms": 0.493,
+      "squared_costs": [
+        0.110545445,
+        0.135312707,
+        0.173174578,
+        0.259365246,
+        0.378056175,
+        0.546163678
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "bures_full/exact": {
+      "median_ms": 0.913,
+      "squared_costs": [
+        0.12370486,
+        0.152753633,
+        0.1964645,
+        0.283783577,
+        0.397619614,
+        0.566463771
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "sliced/exact": {
+      "median_ms": 0.918,
+      "squared_costs": [
+        0.100164332,
+        0.112693693,
+        0.138103533,
+        0.186650999,
+        0.255195938,
+        0.35017834
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "linear/exact": {
+      "median_ms": 3.608,
+      "squared_costs": [
+        0.374853195,
+        0.434596738,
+        0.489740036,
+        0.591320795,
+        0.740273955,
+        0.94910567
+      ],
+      "spearman_vs_exact": 1.0,
+      "max_marginal_error": 0.0,
+      "unconverged_cases": []
+    },
+    "DSW": {
+      "median_ms": 1.081,
+      "squared_costs": [
+        0.008613493,
+        0.011044735,
+        0.016738356,
+        0.026229067,
+        0.041749508,
+        0.064109662
+      ],
+      "spearman_vs_exact": 1.0
+    },
+    "VSW": {
+      "median_ms": 1.763,
+      "squared_costs": [
+        0.01585884,
+        0.013598734,
+        0.014003288,
+        0.019063799,
+        0.028336749,
+        0.041296012
+      ],
+      "spearman_vs_exact": 0.829
+    }
+  }
+}
