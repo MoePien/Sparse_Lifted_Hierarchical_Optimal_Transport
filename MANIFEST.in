@@ -1,1 +1,1 @@
-include src/sparse_wow/_kernels.c
+include src/wasserstein_over_wasserstein/_kernels.c

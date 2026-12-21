@@ -7,8 +7,8 @@ extensions = []
 if os.environ.get("SPARSE_WOW_BUILD_NATIVE", "1") != "0":
     extensions = [
         Extension(
-            "sparse_wow._kernels",
-            ["src/sparse_wow/_kernels.c"],
+            "wasserstein_over_wasserstein._kernels",
+            ["src/wasserstein_over_wasserstein/_kernels.c"],
             libraries=["m"] if os.name != "nt" else [],
             optional=True,
         )

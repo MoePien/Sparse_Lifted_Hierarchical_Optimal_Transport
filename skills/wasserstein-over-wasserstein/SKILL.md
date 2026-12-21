@@ -1,15 +1,15 @@
 ---
-name: sparse-wow
+name: wasserstein-over-wasserstein
 description: >-
-  Use sparse-wow to compare corpora through token hidden states, compare
+  Use wasserstein-over-wasserstein to compare corpora through token hidden states, compare
   samples of point clouds with DSW or VSW, construct nested couplings for
   hierarchical flow matching, or compute a Gromov-Wasserstein third lower
   bound from within-space distance matrices.
 ---
 
-# Compare collections of measures with sparse-wow
+# Compare collections of measures with Wasserstein over Wasserstein
 
-Install with `python -m pip install sparse-wow`. Each sample is a cloud of shape `(points, features)`. Pass batches of shape `(samples, points, features)` or lists of clouds for varying point counts. Use `MetaMeasure` for outer or per-cloud weights. See the [solver guide](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md) for executable recipes.
+Install with `python -m pip install wasserstein-over-wasserstein`. Import the API from `wasserstein_over_wasserstein`. Each sample is a cloud of shape `(points, features)`. Pass batches of shape `(samples, points, features)` or lists of clouds for varying point counts. Use `MetaMeasure` for outer or per-cloud weights. See the [solver guide](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md) for executable recipes.
 
 ## Select the operation
 

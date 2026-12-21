@@ -12,8 +12,8 @@ import scipy
 from threadpoolctl import threadpool_limits
 
 from run import make_data, parse_case, timed
-from sparse_wow import sparse_wow
-from sparse_wow import _wow
+from wasserstein_over_wasserstein import sparse_wow
+from wasserstein_over_wasserstein import _wow
 
 
 CASES = (

@@ -1,6 +1,6 @@
 # Wasserstein over Wasserstein
 
-`sparse-wow` computes Wasserstein over Wasserstein distances and transport plans, with faster sliced and sparse solvers. Compare **collections of point clouds or token embeddings** by treating each sample as a distribution of points.
+`wasserstein-over-wasserstein` computes Wasserstein over Wasserstein distances and transport plans, with faster sliced and sparse solvers. Compare **collections of point clouds or token embeddings** by treating each sample as a distribution of points.
 
 - **Compare text corpora at the token level.** Represent each document by the hidden states of its tokens under a shared encoder, then compare the two collections with Double-Sliced Wasserstein (DSW). [SOL paper](https://arxiv.org/abs/2610.06513) · [SOL on PyPI](https://pypi.org/project/sol-metric/)
 - **Build couplings for hierarchical flow matching.** Match source and target clouds, then match the points within each paired cloud. [Generalized Wasserstein Flow Matching](https://arxiv.org/abs/2605.08424)
@@ -9,18 +9,20 @@
 ## Quick start
 
 ```sh
-python -m pip install sparse-wow
+python -m pip install wasserstein-over-wasserstein
 ```
 
 ```python
 import numpy as np
-from sparse_wow import dsw
+from wasserstein_over_wasserstein import dsw
 
 rng = np.random.default_rng(7)
 reference = rng.normal(size=(8, 24, 3))
 candidate = reference + rng.normal(0, 0.15, reference.shape)
 print(dsw(reference, candidate, slices=64, seed=7).distance)
 ```
+
+Upgrading from [`sparse-wow`](https://pypi.org/project/sparse-wow/)? Install `wasserstein-over-wasserstein` for current releases. The new distribution also provides the original top-level `sparse_wow` imports. If both distributions are installed, use `wasserstein_over_wasserstein` to select the current release.
 
 Arrays have shape `(samples, points, dimensions)`. Pass a list of arrays for samples with different point counts, or use `MetaMeasure` to supply weights. Use `hierarchical_wasserstein(..., return_plan=True, return_inner_plans=True)` with OT solvers at both levels to get nested couplings. [Solver guide and runnable recipes](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md)
 
@@ -40,7 +42,7 @@ Diagonal Bures, sliced Wasserstein, and linearized Wasserstein embed each cloud 
 Sparse outer solvers use DSW to propose cloud edges and evaluate inner costs only on those edges. Sparse inner solvers use point projections. You can also supply your own outer coupling with `outer_prior`, or use the standalone solver with a matrix or a callable that evaluates selected edges.
 
 ```python
-from sparse_wow import OTSolver, sliced_plan, solve_ot
+from wasserstein_over_wasserstein import OTSolver, sliced_plan, solve_ot
 
 a, b = reference[0], candidate[0]
 prior = sliced_plan(a, b, slices=16, seed=7)
@@ -53,14 +55,14 @@ Entropic solvers report `cost` for the transport term and `objective` for the KL
 
 CPU calculations use compiled NumPy and SciPy routines plus the optional C extension for sparse graph construction, edge scoring, and SinkSLOT reductions. The existing `exact_wow` and `sparse_wow` uniform-cloud APIs still work, including `return_point_assignment=True`. [Original SinkSLOT walkthrough](https://moepien.github.io/blog/sliced-wow/) · [Plan illustration](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/benchmarks/dsw-plan.svg) · [Earlier native benchmark](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/benchmarks/native-results.json)
 
-To build the optional C extension with a local compiler, install from source with `python -m pip install --no-binary sparse-wow sparse-wow`. To install the development version, use `python -m pip install git+https://github.com/MoePien/wasserstein-over-wasserstein.git`.
+To build the optional C extension with a local compiler, install from source with `python -m pip install --no-binary wasserstein-over-wasserstein wasserstein-over-wasserstein`. To install the development version, use `python -m pip install git+https://github.com/MoePien/wasserstein-over-wasserstein.git`.
 
 ### Gromov–Wasserstein third lower bound
 
 `tlb` takes the two within-space pairwise distance matrices. Each row becomes a 1D distance distribution. The same optional mass vector weights both its atoms and the outer rows.
 
 ```python
-from sparse_wow import dsw, tlb
+from wasserstein_over_wasserstein import dsw, tlb
 
 source_distances = [[0, 1], [1, 0]]
 target_distances = [[0, 3], [3, 0]]
@@ -72,13 +74,13 @@ The default computes the unfused `TLB₂` with exact 1D inner transport and exac
 
 ### PyTorch
 
-Install `sparse-wow[torch]` or use your existing PyTorch install. Float32 and float64 tensors keep their device. Sinkhorn, SinkSLOT, slicing, and proxy costs work on CUDA tensors. Exact and support OT choose the coupling on the CPU and differentiate the cost with that coupling fixed.
+Install `wasserstein-over-wasserstein[torch]` or use your existing PyTorch install. Float32 and float64 tensors keep their device. Sinkhorn, SinkSLOT, slicing, and proxy costs work on CUDA tensors. Exact and support OT choose the coupling on the CPU and differentiate the cost with that coupling fixed.
 
 **Detach the plan by default.** Use detached plans for flow matching pairs. For a converged entropic solve with fixed weights and reference, `result.outer.objective` gives the envelope gradient with respect to the cost matrix while holding the plan fixed. Set `differentiate_plan=True` when the loss depends on the plan itself or you need the full derivative of the transport-only cost. That option backpropagates through the iterations and uses more memory. PyTorch full Bures adds a small diagonal jitter for Cholesky factorization. [Gradient example](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md#choose-a-gradient-for-entropic-ot)
 
 ### Python Optimal Transport (POT)
 
-Use `POTSolver()` for exact dense OT or `POTSolver(reg=0.5)` for POT's KL-regularized Sinkhorn at either level. The adapter is available with the `pot` extra starting in `sparse-wow` 0.3.0. POT also provides tools for averaging distributions, including Gaussian mixture models. [Interoperability examples](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md#python-optimal-transport-pot) · [POT's GMM barycenter example](https://pythonot.github.io/auto_examples/barycenters/plot_gmm_barycenter.html)
+Use `POTSolver()` for exact dense OT or `POTSolver(reg=0.5)` for POT's KL-regularized Sinkhorn at either level. Install `wasserstein-over-wasserstein[pot]` to use the adapter. POT also provides tools for averaging distributions, including Gaussian mixture models. [Interoperability examples](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md#python-optimal-transport-pot) · [POT's GMM barycenter example](https://pythonot.github.io/auto_examples/barycenters/plot_gmm_barycenter.html)
 
 ### Small benchmarks
 
@@ -107,10 +109,10 @@ To reproduce, install with `python -m pip install -e ".[benchmark]"` and run `py
 
 ## For coding agents
 
-The [solver guide](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md) covers inputs, return values, and checks for transport plans and test statistics. Install the optional [Agent Skill](https://github.com/MoePien/wasserstein-over-wasserstein/tree/main/skills/sparse-wow) with:
+The [solver guide](https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md) covers inputs, return values, and checks for transport plans and test statistics. Context7 indexes the docs under [`/moepien/wasserstein-over-wasserstein`](https://context7.com/moepien/wasserstein-over-wasserstein). Install the optional [Agent Skill](https://github.com/MoePien/wasserstein-over-wasserstein/tree/main/skills/wasserstein-over-wasserstein) with this command.
 
 ```sh
-npx skills add MoePien/wasserstein-over-wasserstein --skill sparse-wow
+npx skills add MoePien/wasserstein-over-wasserstein --skill wasserstein-over-wasserstein
 ```
 
 ## Citation

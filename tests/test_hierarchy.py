@@ -4,11 +4,11 @@ from unittest.mock import patch
 import numpy as np
 from numpy.testing import assert_allclose
 
-from sparse_wow import (
+from wasserstein_over_wasserstein import (
     InnerCost, MetaMeasure, OTSolver, dsw, exact_wow, hierarchical_wasserstein,
     inner_cost_matrix, sliced_plan, solve_ot, tlb, vsw,
 )
-from sparse_wow import _arrays, transport
+from wasserstein_over_wasserstein import _arrays, transport
 
 try:
     import torch

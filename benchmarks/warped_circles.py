@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from interpolation_plot import plot_snapshots
-from sparse_wow import exact_wow, sparse_wow
+from wasserstein_over_wasserstein import exact_wow, sparse_wow
 
 
 def main():

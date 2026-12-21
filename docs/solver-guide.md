@@ -1,6 +1,6 @@
-# Solver guide for sparse-wow
+# Wasserstein over Wasserstein solver guide
 
-Install with `python -m pip install sparse-wow`. The library compares two collections of empirical measures. Each sample is a 2D array of points or embeddings with shape `(points, dimensions)`. The two collections can have different sample counts, and each sample can have a different point count. All samples share the final feature dimension. A single cloud can be wrapped in a one-element list.
+Install with `python -m pip install wasserstein-over-wasserstein`. The library compares two collections of empirical measures. Each sample is a 2D array of points or embeddings with shape `(points, dimensions)`. The two collections can have different sample counts, and each sample can have a different point count. All samples share the final feature dimension. A single cloud can be wrapped in a one-element list.
 
 | Task | API | Output |
 |---|---|---|
@@ -17,7 +17,7 @@ Use the **same frozen encoder, hidden layer, and token filtering rule** for both
 
 ```python
 import numpy as np
-from sparse_wow import dsw
+from wasserstein_over_wasserstein import dsw
 
 rng = np.random.default_rng(7)
 reference_tokens = [rng.normal(size=(length, 16)) for length in (8, 12, 9)]
@@ -36,7 +36,7 @@ The outer plan has shape `(source_clouds, target_clouds)`. The inner plan at `(i
 
 ```python
 import numpy as np
-from sparse_wow import hierarchical_wasserstein
+from wasserstein_over_wasserstein import hierarchical_wasserstein
 
 rng = np.random.default_rng(7)
 source = rng.normal(size=(4, 8, 3))
@@ -71,7 +71,7 @@ DSW compares the distribution of whole shapes without evaluating exact OT for ev
 
 ```python
 import numpy as np
-from sparse_wow import dsw
+from wasserstein_over_wasserstein import dsw
 
 def dsw_two_sample(first, second, *, permutations=99, seed=7):
     pool = list(first) + list(second)
@@ -104,7 +104,7 @@ The minimum reportable p-value with 99 random permutations is 0.01. Choose the p
 
 ```python
 import numpy as np
-from sparse_wow import InnerCost, OTSolver, hierarchical_wasserstein, vsw
+from wasserstein_over_wasserstein import InnerCost, OTSolver, hierarchical_wasserstein, vsw
 
 rng = np.random.default_rng(7)
 x = rng.normal(size=(3, 8, 2))
@@ -142,7 +142,7 @@ Set `differentiate_plan=True` for a plan-dependent loss or the full derivative o
 
 ```python
 import torch
-from sparse_wow import OTSolver, solve_ot
+from wasserstein_over_wasserstein import OTSolver, solve_ot
 
 cost = torch.tensor([[0.2, 1.0], [0.6, 0.0]], requires_grad=True)
 fixed = solve_ot(cost, solver=OTSolver("sinkhorn", epsilon=0.5))
@@ -164,7 +164,7 @@ Pass one square within-space distance matrix per input. The spaces may have diff
 
 ```python
 import numpy as np
-from sparse_wow import dsw, tlb
+from wasserstein_over_wasserstein import dsw, tlb
 
 x = [[0, 1], [1, 0]]
 y = [[0, 3], [3, 0]]
@@ -182,7 +182,7 @@ Install the `pot` extra for the adapter. `POTSolver()` uses POT's exact dense OT
 ```python
 import numpy as np
 import ot
-from sparse_wow import POTSolver, hierarchical_wasserstein, solve_ot
+from wasserstein_over_wasserstein import POTSolver, hierarchical_wasserstein, solve_ot
 
 x = np.array([[0.0], [2.0]])
 y = np.array([[0.5], [2.5]])
