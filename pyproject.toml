@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparse-wow"
-version = "0.1.0"
-description = "Exact and sliced-support Wasserstein over Wasserstein for point-cloud collections"
+version = "0.2.0"
+description = "Composable hierarchical optimal transport and sliced Wasserstein for meta-measures"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -14,6 +14,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
 benchmark = ["matplotlib>=3.7", "threadpoolctl>=3"]
+torch = ["torch>=2.1"]
 
 [project.urls]
 Repository = "https://github.com/MoePien/Sparse_Lifted_Hierarchical_Optimal_Transport"

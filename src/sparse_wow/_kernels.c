@@ -59,6 +59,16 @@ static unsigned int first_set_bit(uint64_t word) {
 }
 
 
+static double squared_distance(const double *x, const double *y, Py_ssize_t dimension) {
+    double cost = 0.0;
+    for (Py_ssize_t axis = 0; axis < dimension; ++axis) {
+        const double delta = x[axis] - y[axis];
+        cost += delta * delta;
+    }
+    return cost;
+}
+
+
 /*
  * Each projection proposes one target per source point. Build the sorted CSR
  * union a row at a time with a reusable bitmap, and score each distinct edge.
@@ -99,11 +109,7 @@ static Py_ssize_t build_graph(
             while (candidates != 0) {
                 const int32_t column = (int32_t)(word * 64 + first_set_bit(candidates));
                 const double *y = target + (Py_ssize_t)column * dimension;
-                double cost = 0.0;
-                for (Py_ssize_t axis = 0; axis < dimension; ++axis) {
-                    const double delta = x[axis] - y[axis];
-                    cost += delta * delta;
-                }
+                const double cost = squared_distance(x, y, dimension);
                 if (!isfinite(cost)) {
                     return -2;
                 }
@@ -247,9 +253,121 @@ done:
 }
 
 
+static PyObject *squared_edges(PyObject *self, PyObject *args) {
+    (void)self;
+    PyObject *arrays[5];
+    Py_buffer views[5] = {{0}};
+    PyObject *result = NULL;
+    if (!PyArg_UnpackTuple(args, "squared_edges", 5, 5,
+                          &arrays[0], &arrays[1], &arrays[2], &arrays[3], &arrays[4])) {
+        return NULL;
+    }
+    for (size_t i = 0; i < 5; ++i) {
+        const int integers = i == 2 || i == 3;
+        if (get_array(arrays[i], &views[i], i < 2 ? 2 : 1,
+                      integers ? 'i' : 'd', integers ? sizeof(int32_t) : sizeof(double),
+                      i == 4) < 0) {
+            goto done;
+        }
+    }
+    const Py_ssize_t dimension = views[0].shape[1];
+    const Py_ssize_t edges = views[2].shape[0];
+    if (dimension <= 0 || views[1].shape[1] != dimension ||
+        views[3].shape[0] != edges || views[4].shape[0] != edges) {
+        PyErr_SetString(PyExc_ValueError, "incompatible point or edge array sizes");
+        goto done;
+    }
+    const double *source = views[0].buf;
+    const double *target = views[1].buf;
+    const int32_t *rows = views[2].buf;
+    const int32_t *columns = views[3].buf;
+    double *costs = views[4].buf;
+    Py_ssize_t edge = 0;
+    Py_BEGIN_ALLOW_THREADS
+    for (; edge < edges; ++edge) {
+        const Py_ssize_t row = rows[edge];
+        const Py_ssize_t column = columns[edge];
+        if (row < 0 || row >= views[0].shape[0] || column < 0 || column >= views[1].shape[0]) {
+            break;
+        }
+        costs[edge] = squared_distance(source + row * dimension, target + column * dimension, dimension);
+    }
+    Py_END_ALLOW_THREADS
+    if (edge < edges) {
+        PyErr_SetString(PyExc_ValueError, "edge index out of bounds");
+    } else {
+        result = Py_NewRef(Py_None);
+    }
+
+done:
+    release_arrays(views, 5);
+    return result;
+}
+
+
+static PyObject *segment_logsumexp(PyObject *self, PyObject *args) {
+    (void)self;
+    PyObject *arrays[3];
+    Py_buffer views[3] = {{0}};
+    PyObject *result = NULL;
+    if (!PyArg_UnpackTuple(args, "segment_logsumexp", 3, 3, &arrays[0], &arrays[1], &arrays[2])) {
+        return NULL;
+    }
+    for (size_t i = 0; i < 3; ++i) {
+        if (get_array(arrays[i], &views[i], 1, i == 0 ? 'i' : 'd',
+                      i == 0 ? sizeof(int32_t) : sizeof(double), i == 2) < 0) {
+            goto done;
+        }
+    }
+    const Py_ssize_t count = views[2].shape[0];
+    const Py_ssize_t edges = views[1].shape[0];
+    const int32_t *offsets = views[0].buf;
+    const double *values = views[1].buf;
+    double *output = views[2].buf;
+    if (views[0].shape[0] - 1 != count || offsets[0] != 0 || offsets[count] != edges) {
+        PyErr_SetString(PyExc_ValueError, "incompatible segment sizes");
+        goto done;
+    }
+    Py_ssize_t segment = 0;
+    Py_BEGIN_ALLOW_THREADS
+    for (; segment < count; ++segment) {
+        const Py_ssize_t start = offsets[segment];
+        const Py_ssize_t end = offsets[segment + 1];
+        if (start < 0 || end < start || end > edges) {
+            break;
+        }
+        if (start == end) {
+            output[segment] = 0.0;
+            continue;
+        }
+        double maximum = values[start];
+        for (Py_ssize_t i = start + 1; i < end; ++i) {
+            maximum = fmax(maximum, values[i]);
+        }
+        double sum = 0.0;
+        for (Py_ssize_t i = start; i < end; ++i) {
+            sum += exp(values[i] - maximum);
+        }
+        output[segment] = maximum + log(sum);
+    }
+    Py_END_ALLOW_THREADS
+    if (segment < count) {
+        PyErr_SetString(PyExc_ValueError, "invalid segment offsets");
+    } else {
+        result = Py_NewRef(Py_None);
+    }
+
+done:
+    release_arrays(views, 3);
+    return result;
+}
+
+
 static PyMethodDef methods[] = {
     {"inner_graph", inner_graph, METH_VARARGS, "Build and score a union of sliced point matchings."},
     {"selected_costs", selected_costs, METH_VARARGS, "Look up the original costs of selected edges."},
+    {"squared_edges", squared_edges, METH_VARARGS, "Score selected squared Euclidean edges."},
+    {"segment_logsumexp", segment_logsumexp, METH_VARARGS, "Reduce log-kernel values by segment."},
     {NULL, NULL, 0, NULL},
 };
 
