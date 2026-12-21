@@ -365,7 +365,7 @@ def _solve_pot(cost, a, b, settings, return_plan):
     except ModuleNotFoundError as error:
         if error.name != "ot":
             raise
-        raise ImportError("POTSolver requires Python Optimal Transport. Install sparse-wow[pot].") from error
+        raise ImportError("POTSolver requires Python Optimal Transport. Install wasserstein-over-wasserstein[pot].") from error
 
     torch = torch_for(cost)
     xp = torch or np

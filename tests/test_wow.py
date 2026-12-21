@@ -5,12 +5,18 @@ import numpy as np
 from numpy.testing import assert_array_equal
 from scipy.optimize import linear_sum_assignment
 
-from sparse_wow import exact_wow, sparse_wow
-from sparse_wow import _wow
-from sparse_wow._wow import _supported_assignment
+from wasserstein_over_wasserstein import exact_wow, sparse_wow
+from wasserstein_over_wasserstein import _wow
+from wasserstein_over_wasserstein._wow import _supported_assignment
 
 
 class WoWTests(unittest.TestCase):
+    def test_original_top_level_imports(self):
+        from sparse_wow import exact_wow as legacy_exact_wow, sparse_wow as legacy_sparse_wow
+
+        self.assertIs(legacy_exact_wow, exact_wow)
+        self.assertIs(legacy_sparse_wow, sparse_wow)
+
     def test_exact_cost_and_assignment(self):
         first = [[[0], [1]], [[10], [11]]]
         second = [[[12], [11]], [[1], [3]]]

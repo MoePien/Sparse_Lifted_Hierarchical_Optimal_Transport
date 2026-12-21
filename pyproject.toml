@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sparse-wow"
-version = "0.3.0"
+name = "wasserstein-over-wasserstein"
+version = "0.4.0"
 description = "Wasserstein over Wasserstein for token embeddings, point clouds, and hierarchical flow matching"
 readme = "README.md"
 keywords = ["hierarchical optimal transport", "Wasserstein over Wasserstein", "token embeddings", "point clouds", "flow matching", "two-sample test"]
@@ -21,5 +21,8 @@ pot = ["POT>=0.9.6"]
 [project.urls]
 Repository = "https://github.com/MoePien/wasserstein-over-wasserstein"
 Documentation = "https://github.com/MoePien/wasserstein-over-wasserstein/blob/main/docs/solver-guide.md"
+[tool.setuptools]
+py-modules = ["sparse_wow"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

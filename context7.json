@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "sparse-wow",
+  "projectTitle": "Wasserstein over Wasserstein",
   "description": "Hierarchical optimal transport for token embeddings and point clouds, DSW and VSW two-sample comparison statistics, flow matching couplings, and Gromov–Wasserstein lower bounds.",
   "excludeFolders": [".github", "benchmarks", "src", "tests"]
 }

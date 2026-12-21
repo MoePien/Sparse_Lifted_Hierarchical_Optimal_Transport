@@ -12,8 +12,8 @@ import scipy
 from scipy.stats import spearmanr
 from threadpoolctl import threadpool_limits
 
-from sparse_wow import InnerCost, OTSolver, dsw, hierarchical_wasserstein, vsw
-from sparse_wow._wow import _kernels
+from wasserstein_over_wasserstein import InnerCost, OTSolver, dsw, hierarchical_wasserstein, vsw
+from wasserstein_over_wasserstein._wow import _kernels
 
 
 def gaussian_mixtures(rng, clouds, points, levels, dimension=2):

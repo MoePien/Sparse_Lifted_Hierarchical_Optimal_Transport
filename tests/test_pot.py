@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from numpy.testing import assert_allclose
 
-from sparse_wow import OTSolver, POTSolver, hierarchical_wasserstein, solve_ot
+from wasserstein_over_wasserstein import OTSolver, POTSolver, hierarchical_wasserstein, solve_ot
 
 try:
     import ot

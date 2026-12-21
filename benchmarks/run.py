@@ -13,8 +13,8 @@ import numpy as np
 import scipy
 from threadpoolctl import threadpool_limits
 
-from sparse_wow import sparse_wow
-from sparse_wow._wow import (
+from wasserstein_over_wasserstein import sparse_wow
+from wasserstein_over_wasserstein._wow import (
     _dense_assignment,
     _dense_outer_costs,
     _outer_support,

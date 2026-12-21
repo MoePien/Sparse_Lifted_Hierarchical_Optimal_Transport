@@ -8,7 +8,7 @@ import numpy as np
 from matplotlib.patches import Circle, ConnectionPatch, Rectangle
 from scipy.linalg import cholesky
 
-from sparse_wow._wow import (
+from wasserstein_over_wasserstein._wow import (
     _directions,
     _inner_orders,
     _inner_support,

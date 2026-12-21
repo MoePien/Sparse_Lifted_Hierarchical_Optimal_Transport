@@ -8,7 +8,7 @@ import numpy as np
 import scipy
 from threadpoolctl import threadpool_limits
 
-from sparse_wow import exact_wow, sparse_wow
+from wasserstein_over_wasserstein import exact_wow, sparse_wow
 
 
 def main():
