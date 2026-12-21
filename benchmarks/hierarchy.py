@@ -16,13 +16,14 @@ from sparse_wow import InnerCost, OTSolver, dsw, hierarchical_wasserstein, vsw
 from sparse_wow._wow import _kernels
 
 
-def gaussian_mixtures(rng, clouds, points, levels):
+def gaussian_mixtures(rng, clouds, points, levels, dimension=2):
     """Each meta-measure is a uniform mixture over anisotropic Gaussian laws."""
-    centers = rng.normal(0, 0.9, (clouds, 2))
-    factors = 0.25 * rng.normal(size=(clouds, 2, 2)) + 0.5 * np.eye(2)
-    drift = rng.normal(0, 0.6, (clouds, 2))
-    shape_change = rng.normal(0, 0.25, (clouds, 2, 2))
-    latent_x, latent_y = rng.normal(size=(2, clouds, points, 2))
+    centers = rng.normal(0, 0.9, (clouds, dimension))
+    covariance_scale = 0.25 * np.sqrt(2 / dimension)
+    factors = rng.normal(0, covariance_scale, (clouds, dimension, dimension)) + 0.5 * np.eye(dimension)
+    drift = rng.normal(0, 0.6, (clouds, dimension))
+    shape_change = rng.normal(0, covariance_scale, (clouds, dimension, dimension))
+    latent_x, latent_y = rng.normal(size=(2, clouds, points, dimension))
     source = latent_x @ factors + centers[:, None]
     return source, [(latent_y @ (factors + level * shape_change)
                      + (centers + level * drift)[:, None]) for level in levels]
@@ -45,23 +46,41 @@ def warped_gaussians(rng, clouds, points, levels):
     return warp(latent_x, 0), [warp(latent_y, level) for level in levels]
 
 
-def measure(source, targets, repeats, seed):
+def measure(source, targets, repeats, seed, *, high_dim=False):
     entropic = OTSolver("sinkhorn", epsilon=0.5, tol=3e-5, max_iter=800)
     sinkslot = OTSolver("sinkslot", epsilon=0.5, slices=8, tol=3e-5, max_iter=800)
     support = OTSolver("support", slices=8)
-    pooled = source.reshape(-1, 2)
-    reference = pooled[np.linspace(0, len(pooled) - 1, source.shape[1], dtype=int)]
-    choices = {
-        "exact/exact": ("exact", "exact"),
-        "sinkhorn/sinkhorn": (entropic, entropic),
-        "exact/sinkslot": ("exact", sinkslot),
-        "sinkslot/sinkslot": (sinkslot, sinkslot),
-        "support/support": (support, support),
-        "bures_diag/exact": ("bures_diag", "exact"),
-        "bures_full/exact": ("bures_full", "exact"),
-        "sliced/exact": (InnerCost("sliced", slices=32), "exact"),
-        "linear/exact": (InnerCost("linear", reference=reference), "exact"),
-    }
+    if high_dim:
+        def wider_sinkslot(slices, epsilon=2):
+            return OTSolver("sinkslot", epsilon=epsilon, slices=slices, tol=3e-5, max_iter=1600)
+
+        choices = {
+            "exact/exact": ("exact", "exact"),
+            "exact/support-8": ("exact", support),
+            "exact/support-16": ("exact", OTSolver("support", slices=16)),
+            "exact/support-24": ("exact", OTSolver("support", slices=24)),
+            "exact/support-32": ("exact", OTSolver("support", slices=32)),
+            "exact/sinkslot-8": ("exact", sinkslot),
+            "exact/sinkslot-16": ("exact", wider_sinkslot(16)),
+            "exact/sinkslot-24": ("exact", wider_sinkslot(24)),
+            "exact/sinkslot-24-eps4": ("exact", wider_sinkslot(24, epsilon=4)),
+            "bures_diag/exact": ("bures_diag", "exact"),
+            "sliced/exact": (InnerCost("sliced", slices=32), "exact"),
+        }
+    else:
+        pooled = source.reshape(-1, source.shape[-1])
+        reference = pooled[np.linspace(0, len(pooled) - 1, source.shape[1], dtype=int)]
+        choices = {
+            "exact/exact": ("exact", "exact"),
+            "sinkhorn/sinkhorn": (entropic, entropic),
+            "exact/sinkslot": ("exact", sinkslot),
+            "sinkslot/sinkslot": (sinkslot, sinkslot),
+            "support/support": (support, support),
+            "bures_diag/exact": ("bures_diag", "exact"),
+            "bures_full/exact": ("bures_full", "exact"),
+            "sliced/exact": (InnerCost("sliced", slices=32), "exact"),
+            "linear/exact": (InnerCost("linear", reference=reference), "exact"),
+        }
 
     def nested(first, second, inner, outer):
         return hierarchical_wasserstein(first, second, inner=inner, outer=outer,
@@ -96,10 +115,15 @@ def measure(source, targets, repeats, seed):
         if marginal_errors:
             entry["max_marginal_error"] = max(marginal_errors)
             entry["unconverged_cases"] = failures
-        if name in tuple(choices)[:5]:
+        if name in choices and (choices[name][0] == "exact" or isinstance(choices[name][0], OTSolver)):
             entry["mean_relative_cost_error"] = round(float(np.mean(
                 np.abs(np.asarray(costs) - baseline) / baseline
             )), 5)
+        if high_dim and name in choices and isinstance(choices[name][1], OTSolver):
+            outer = choices[name][1]
+            entry["outer_slices"] = outer.slices
+            if outer.method == "sinkslot":
+                entry.update(epsilon=outer.epsilon, tolerance=outer.tol, max_iter=outer.max_iter)
         report[name] = entry
     return report
 
@@ -108,11 +132,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--high-dim", action="store_true", help="run the 32D sparse outer solver comparison")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
-    seed, clouds, points = 137, 8, 24
-    levels = (0, 0.25, 0.5, 0.75, 1, 1.25)
+    seed = 137
+    clouds, points, dimension = (48, 64, 32) if args.high_dim else (8, 24, 2)
+    levels = (0, 0.25, 0.5, 0.75) if args.high_dim else (0, 0.25, 0.5, 0.75, 1, 1.25)
     rng = np.random.default_rng(seed)
     report = {
         "environment": {
@@ -123,19 +149,22 @@ def main():
             "native_extension": _kernels is not None,
             "threads": 1,
         },
-        "seed": seed, "clouds": clouds, "points": points, "levels": levels,
+        "seed": seed, "clouds": clouds, "points": points, "dimension": dimension, "levels": levels,
         "repeats": args.repeats,
     }
+    datasets = ("gaussian_mixtures",) if args.high_dim else ("gaussian_mixtures", "warped_gaussians")
     with threadpool_limits(limits=1):
-        for dataset in (gaussian_mixtures, warped_gaussians):
-            source, targets = dataset(rng, clouds, points, levels)
-            report[dataset.__name__] = measure(source, targets, args.repeats, seed)
+        source, targets = gaussian_mixtures(rng, clouds, points, levels, dimension)
+        report["gaussian_mixtures"] = measure(source, targets, args.repeats, seed, high_dim=args.high_dim)
+        if not args.high_dim:
+            source, targets = warped_gaussians(rng, clouds, points, levels)
+            report["warped_gaussians"] = measure(source, targets, args.repeats, seed)
     output = json.dumps(report, indent=2, allow_nan=False)
     if args.output:
         args.output.write_text(output + "\n", encoding="utf-8")
-    for dataset in (gaussian_mixtures, warped_gaussians):
-        print(dataset.__name__)
-        for name, entry in report[dataset.__name__].items():
+    for dataset in datasets:
+        print(dataset)
+        for name, entry in report[dataset].items():
             print(f"  {name:20s} {entry['median_ms']:8.3f} ms  rho={entry['spearman_vs_exact']:.3f}"
                   f"  unconverged={len(entry.get('unconverged_cases', []))}")
 

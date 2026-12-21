@@ -109,7 +109,7 @@ def hierarchical_wasserstein(
 ):
     """Compute W2 over empirical measures with a selectable ground cost.
 
-    Pass an OTSolver or method name for either level, or an InnerCost for
+    Pass an OTSolver, POTSolver, or method name for either level, or an InnerCost for
     the ground cost. For sparse outer solvers, DSW supplies a prior unless
     one is provided. A custom point_cost(x, y, rows=None, cols=None) must
     return squared ground costs for all pairs or the selected edges.
